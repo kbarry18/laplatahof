@@ -677,6 +677,7 @@
         era: "Historic",
         sports: ["Baseball", "Administration"],
         photo: "images/cook.png",
+        photoClass: "object-contain p-3 bg-lphsNavyDark",
         summary: "4x SMAC Baseball Coach of the Year, 26 years at LPHS, MPSSAA President, and MSADA Hall of Famer.",
         bio: "Don Cooke dedicated 26 years to La Plata High School as Head Baseball Coach (1974–1980), Athletic Director, and Principal. Named SMAC Coach of the Year four times, he later served as Charles County Supervisor of Athletics and MPSSAA President—championing the statewide 'Minds in Motion' scholar-athlete award.",
         bullets: [
@@ -771,7 +772,7 @@
                 <img
                   src="${person.photo}"
                   alt="${person.name}"
-                  class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+                  class="w-full h-full ${person.photoClass || 'object-cover object-top'} group-hover:scale-105 transition duration-300"
                   onerror="handleInducteePhotoError(this)"
                 />
                 <span class="absolute top-3 left-3 bg-lphsNavy/90 backdrop-blur-xs text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border border-lphsCarolina shadow">
@@ -867,7 +868,7 @@
 
       const photoEl = document.getElementById("modalPhoto");
       delete photoEl.dataset.triedCrest;
-      photoEl.className = "w-full h-full object-cover object-top";
+      photoEl.className = `w-full h-full ${person.photoClass || 'object-cover object-top'}`;
       photoEl.src = person.photo;
       photoEl.alt = person.name;
 
