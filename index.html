@@ -1,977 +1,926 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Plata High School Athletic Hall of Fame | Honoring a Legacy of Warrior Pride</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cinzel (for dignified plaques/headers) and Inter (for crisp readability) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        lphsNavy: '#11234B',
-                        lphsNavyDark: '#0A1633',
-                        lphsNavyLight: '#1A346B',
-                        lphsCarolina: '#99BADD',
-                        lphsCarolinaLight: '#D4E4F4',
-                        lphsIce: '#EBF3FA',
-                    },
-                    fontFamily: {
-                        serif: ['Cinzel', 'Georgia', 'serif'],
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Plata High School Athletic Hall of Fame</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lphsNavy: '#11234B',
+            lphsNavyDark: '#0A1630',
+            lphsCarolina: '#99BADD',
+            lphsCarolinaLight: '#C5DCF0',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
         }
-    </script>
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0A1630;
+      color: #FFFFFF;
+    }
+    .crest-glow {
+      box-shadow: 0 0 40px rgba(153, 186, 221, 0.25);
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      border-color: #99BADD;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A1630;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #11234B;
+      border: 1px solid #99BADD;
+      border-radius: 4px;
+    }
+  </style>
 </head>
-<body class="w-full min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 font-sans antialiased selection:bg-lphsCarolina selection:text-lphsNavy">
+<body class="w-full min-h-screen font-sans antialiased selection:bg-lphsCarolina selection:text-lphsNavy">
 
-    <!-- Top Navigation Bar (Full-Bleed Edge-to-Edge) -->
-    <header class="sticky top-0 z-40 w-full bg-lphsNavy/95 backdrop-blur-md border-b border-lphsCarolina/25 shadow-lg">
-        <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-            <div class="flex justify-between items-center h-20">
-                <!-- Brand Logo & Title -->
-                <a href="#" class="flex items-center space-x-3.5 group focus:outline-none">
-                    <!-- Official Crest Thumbnail Frame (Loads GitHub PNG with automatic fallback) -->
-                    <div class="w-12 h-12 rounded-xl bg-white p-1 shadow-md border-2 border-lphsCarolina flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-300 group-hover:scale-105">
-                        <img 
-                            src="La%20Plata%20HS%20Hall%20of%20Fame_2.png" 
-                            alt="La Plata High School Athletic Hall of Fame Crest" 
-                            class="w-full h-full object-contain"
-                            onerror="handleCrestError(this, 'nav-crest-fallback')"
-                        >
-                        <svg id="nav-crest-fallback" viewBox="0 0 400 330" class="hidden w-full h-full" aria-label="La Plata High School Athletic Hall of Fame Crest">
-                            <!-- Shield Base -->
-                            <path d="M 92,62 L 200,38 L 308,62 L 308,162 C 308,235 200,282 200,282 C 200,282 92,235 92,162 Z" fill="#11234B" stroke="#99BADD" stroke-width="5"/>
-                            <path d="M 103,70 L 200,48 L 297,70 L 297,160 C 297,225 200,268 200,268 C 200,268 103,225 103,160 Z" fill="#FFFFFF" stroke="#99BADD" stroke-width="3"/>
-                            <!-- Crossed Swords -->
-                            <g stroke="#11234B" stroke-width="2.5" stroke-linecap="round">
-                                <line x1="158" y1="62" x2="242" y2="112" stroke="#99BADD" stroke-width="6"/>
-                                <line x1="158" y1="62" x2="242" y2="112"/>
-                                <line x1="242" y1="62" x2="158" y2="112" stroke="#99BADD" stroke-width="6"/>
-                                <line x1="242" y1="62" x2="158" y2="112"/>
-                            </g>
-                            <!-- Interlocking LP Monogram -->
-                            <text x="184" y="182" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="78" fill="#11234B" stroke="#99BADD" stroke-width="3">L</text>
-                            <text x="218" y="196" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="78" fill="#11234B" stroke="#99BADD" stroke-width="3">P</text>
-                            <!-- Top Ribbon -->
-                            <path d="M 62,56 Q 200,8 338,56 L 328,84 Q 200,38 72,84 Z" fill="#11234B" stroke="#99BADD" stroke-width="3.5"/>
-                            <!-- Middle Banner -->
-                            <path d="M 74,205 Q 200,224 326,205 L 320,238 Q 200,256 80,238 Z" fill="#11234B" stroke="#99BADD" stroke-width="3.5"/>
-                            <!-- Bottom Ribbon -->
-                            <path d="M 48,255 Q 200,290 352,255 L 344,284 Q 200,318 56,284 Z" fill="#11234B" stroke="#99BADD" stroke-width="3"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="block font-serif text-white font-bold text-base sm:text-lg tracking-wider leading-tight">LA PLATA HIGH SCHOOL</span>
-                        <span class="block text-lphsCarolina text-xs font-semibold tracking-widest uppercase">Athletic Hall of Fame</span>
-                    </div>
-                </a>
+  <!-- STICKY FULL-WIDTH NAVIGATION -->
+  <header class="sticky top-0 z-40 w-full bg-lphsNavy/95 backdrop-blur-md border-b border-lphsCarolina/30">
+    <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3.5 group">
+        <div class="w-12 h-12 rounded-xl bg-white p-1 border-2 border-lphsCarolina flex items-center justify-center overflow-hidden shrink-0 shadow-md">
+          <img
+            src="images/La%20Plata%20HS%20Hall%20of%20Fame.png"
+            alt="La Plata High School Athletic Hall of Fame Crest"
+            class="w-full h-full object-contain"
+            onerror="handleCrestError(this)"
+          />
+          <svg class="hidden w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 6L86 20V52C86 73 70 88 50 95C30 88 14 73 14 52V20L50 6Z" fill="#11234B" stroke="#99BADD" stroke-width="5"/>
+            <path d="M50 13L79 25V51C79 68 66 80 50 86C34 80 21 68 21 51V25L50 13Z" fill="#FFFFFF"/>
+            <text x="50" y="60" text-anchor="middle" fill="#11234B" font-family="serif" font-weight="900" font-size="30">LP</text>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display font-bold text-white text-sm sm:text-base tracking-wider uppercase leading-tight group-hover:text-lphsCarolina transition">
+            La Plata High School
+          </span>
+          <span class="block text-lphsCarolina text-xs font-semibold tracking-widest uppercase">
+            Athletic Hall of Fame
+          </span>
+        </div>
+      </a>
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="#trophy-case" class="text-sm font-medium text-white hover:text-lphsCarolina transition-colors">Trophy Case</a>
-                    <a href="#nominations" class="text-sm font-medium text-white hover:text-lphsCarolina transition-colors">Eligibility & Timeline</a>
-                    <a href="#committee" class="text-sm font-medium text-white hover:text-lphsCarolina transition-colors">Committee</a>
-                    <button onclick="openNominationModal()" class="bg-lphsCarolina hover:bg-white text-lphsNavy font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-lg shadow transition-all transform hover:-translate-y-0.5">
-                        Nominate a Warrior
-                    </button>
-                </nav>
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-bold tracking-wider uppercase text-white/90">
+        <a href="#top" class="hover:text-lphsCarolina transition">Home</a>
+        <a href="#trophy-case" class="hover:text-lphsCarolina transition">Inductees</a>
+        <a href="#nominations" class="hover:text-lphsCarolina transition">Nominations</a>
+        <a href="#eligibility" class="hover:text-lphsCarolina transition">Eligibility &amp; By-Laws</a>
+        <a href="#committee" class="hover:text-lphsCarolina transition">Committee</a>
+      </nav>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-lg text-lphsCarolina hover:text-white hover:bg-lphsNavyLight focus:outline-none" aria-label="Toggle Menu">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
-                </div>
+      <!-- Search & Action -->
+      <div class="flex items-center gap-3">
+        <div class="relative hidden md:block">
+          <input
+            id="navSearchInput"
+            type="text"
+            placeholder="Search inductees, sports, years..."
+            class="w-56 xl:w-72 bg-lphsNavyDark/90 border border-lphsCarolina/40 rounded-full py-2 pl-9 pr-4 text-xs text-white placeholder-lphsCarolina/60 focus:outline-none focus:border-lphsCarolina"
+          />
+          <svg class="w-4 h-4 text-lphsCarolina absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+        </div>
+        <button
+          onclick="openNominationModal()"
+          class="bg-lphsCarolina hover:bg-white text-lphsNavy font-extrabold text-xs tracking-wider uppercase px-4 py-2.5 rounded-full transition shadow-md cursor-pointer"
+        >
+          Nominate a Warrior
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FULL-SCREEN HERO SECTION -->
+  <section id="top" class="w-full min-h-[calc(100vh-5rem)] bg-gradient-to-br from-lphsNavyDark via-lphsNavy to-lphsNavyDark border-b border-lphsCarolina/30 flex items-center py-12 lg:py-16">
+    <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      
+      <!-- Left: Official Crest Showcase -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 border-4 border-lphsCarolina crest-glow flex items-center justify-center">
+          <img
+            src="images/La%20Plata%20HS%20Hall%20of%20Fame.png"
+            alt="La Plata High School Athletic Hall of Fame Official Crest"
+            class="w-full h-auto max-h-[420px] object-contain"
+            onerror="handleCrestError(this)"
+          />
+          <svg class="hidden w-full h-auto max-h-[400px]" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M200 24L344 78V208C344 294 282 356 200 388C118 356 56 294 56 208V78L200 24Z" fill="#11234B" stroke="#99BADD" stroke-width="10"/>
+            <path d="M200 44L324 91V206C324 281 270 335 200 364C130 335 76 281 76 206V91L200 44Z" fill="#FFFFFF" stroke="#99BADD" stroke-width="4"/>
+            <rect x="44" y="250" width="312" height="46" rx="8" fill="#11234B" stroke="#99BADD" stroke-width="4"/>
+            <text x="200" y="280" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-weight="700" font-size="20" letter-spacing="2">ATHLETIC HALL OF FAME</text>
+            <text x="200" y="210" text-anchor="middle" fill="#11234B" font-family="serif" font-weight="900" font-size="115" stroke="#99BADD" stroke-width="3">LP</text>
+            <text x="200" y="330" text-anchor="middle" fill="#11234B" font-family="sans-serif" font-weight="800" font-size="13" letter-spacing="2">HONORING A LEGACY OF WARRIOR PRIDE</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right: Hero Title, Mission & Legacy Counters -->
+      <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lphsCarolina/15 border border-lphsCarolina/40 text-lphsCarolina text-xs font-bold tracking-widest uppercase">
+          <span>Heart of the County</span>
+          <span>•</span>
+          <span>Est. 2026</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl xl:text-6xl text-white tracking-wide leading-tight uppercase">
+          La Plata High School<br/>
+          <span class="text-lphsCarolina">Athletic Hall of Fame</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-white/85 max-w-3xl mx-auto lg:mx-0 leading-relaxed">
+          Honoring a Legacy of Warrior Pride. Preserving decades of championship excellence across our Historic Era (Pre-1979) and Modern Era (Post-1979) by celebrating the student-athletes, coaches, teams, and contributors who defined La Plata athletics.
+        </p>
+
+        <!-- Legacy Stats Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2">
+          <div class="bg-lphsNavyDark/80 border border-lphsCarolina/40 rounded-2xl p-4 text-center">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">10</div>
+            <div class="text-[11px] font-bold tracking-wider uppercase text-lphsCarolina mt-1">Inaugural Inductees</div>
+          </div>
+          <div class="bg-lphsNavyDark/80 border border-lphsCarolina/40 rounded-2xl p-4 text-center">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">60+</div>
+            <div class="text-[11px] font-bold tracking-wider uppercase text-lphsCarolina mt-1">State Titles Represented</div>
+          </div>
+          <div class="bg-lphsNavyDark/80 border border-lphsCarolina/40 rounded-2xl p-4 text-center">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">1977</div>
+            <div class="text-[11px] font-bold tracking-wider uppercase text-lphsCarolina mt-1">1st Team State Title</div>
+          </div>
+          <div class="bg-lphsNavyDark/80 border border-lphsCarolina/40 rounded-2xl p-4 text-center">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">1</div>
+            <div class="text-[11px] font-bold tracking-wider uppercase text-lphsCarolina mt-1">Enduring Legacy</div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#trophy-case" class="bg-lphsCarolina hover:bg-white text-lphsNavy font-extrabold text-xs sm:text-sm tracking-wider uppercase px-7 py-3.5 rounded-full transition shadow-lg">
+            Explore Class of 2026
+          </a>
+          <a href="#nominations" class="bg-transparent hover:bg-lphsCarolina/15 text-white border-2 border-lphsCarolina font-bold text-xs sm:text-sm tracking-wider uppercase px-7 py-3.5 rounded-full transition">
+            Nomination Process
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DIGITAL TROPHY CASE -->
+  <main id="trophy-case" class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-16 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-lphsCarolina/30 pb-6">
+      <div>
+        <span class="text-xs font-bold tracking-widest uppercase text-lphsCarolina">Digital Trophy Case</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase tracking-wide mt-1">
+          Inaugural Class of 2026
+        </h2>
+      </div>
+
+      <!-- Mobile Search Input -->
+      <div class="md:hidden w-full">
+        <input
+          id="mobileSearchInput"
+          type="text"
+          placeholder="Search inductees, sports, years..."
+          class="w-full bg-lphsNavy border border-lphsCarolina/40 rounded-full py-2.5 px-4 text-sm text-white placeholder-lphsCarolina/60 focus:outline-none focus:border-lphsCarolina"
+        />
+      </div>
+
+      <!-- Class Selector (Scalable for 2027+) -->
+      <div class="flex items-center gap-3">
+        <label for="classSelect" class="text-xs font-bold uppercase tracking-wider text-lphsCarolina">Induction Class:</label>
+        <select id="classSelect" class="bg-lphsNavy border border-lphsCarolina/50 rounded-lg px-3.5 py-2 text-xs font-bold text-white focus:outline-none focus:border-lphsCarolina">
+          <option value="ALL">All Classes (10)</option>
+          <option value="2026" selected>Inaugural Class of 2026</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Filter Pills -->
+    <div id="filterBar" class="flex flex-wrap items-center gap-2.5">
+      <button data-filter="ALL" class="filter-btn active bg-lphsCarolina text-lphsNavy font-extrabold text-xs tracking-wider uppercase px-4 py-2 rounded-full transition cursor-pointer">
+        All (10)
+      </button>
+      <button data-filter="Athlete" class="filter-btn bg-lphsNavy hover:bg-lphsCarolina/20 text-white border border-lphsCarolina/40 font-bold text-xs tracking-wider uppercase px-4 py-2 rounded-full transition cursor-pointer">
+        Athletes (6)
+      </button>
+      <button data-filter="Coach" class="filter-btn bg-lphsNavy hover:bg-lphsCarolina/20 text-white border border-lphsCarolina/40 font-bold text-xs tracking-wider uppercase px-4 py-2 rounded-full transition cursor-pointer">
+        Coaches (3)
+      </button>
+      <button data-filter="Team" class="filter-btn bg-lphsNavy hover:bg-lphsCarolina/20 text-white border border-lphsCarolina/40 font-bold text-xs tracking-wider uppercase px-4 py-2 rounded-full transition cursor-pointer">
+        Championship Teams (1)
+      </button>
+      <button data-filter="Historic" class="filter-btn bg-lphsNavy hover:bg-lphsCarolina/20 text-white border border-lphsCarolina/40 font-bold text-xs tracking-wider uppercase px-4 py-2 rounded-full transition cursor-pointer">
+        Historic Era (Pre-1979)
+      </button>
+      <button data-filter="Modern" class="filter-btn bg-lphsNavy hover:bg-lphsCarolina/20 text-white border border-lphsCarolina/40 font-bold text-xs tracking-wider uppercase px-4 py-2 rounded-full transition cursor-pointer">
+        Modern Era (Post-1979)
+      </button>
+    </div>
+
+    <!-- Inductees Grid -->
+    <div id="inducteeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Populated dynamically by JavaScript -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-lphsNavy/50 rounded-2xl border border-lphsCarolina/30">
+      <p class="text-lg font-bold text-white">No matching inductees found.</p>
+      <p class="text-sm text-lphsCarolina mt-1">Try clearing your search or selecting "All (10)" above.</p>
+      <button onclick="resetFilters()" class="mt-4 bg-lphsCarolina text-lphsNavy font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full cursor-pointer">
+        Reset Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- NOMINATIONS, CRITERIA & BY-LAWS SECTION -->
+  <section id="nominations" class="w-full bg-lphsNavy border-y border-lphsCarolina/30 py-16">
+    <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 space-y-12">
+      
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-lphsCarolina/30 pb-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-lphsCarolina">Path to Induction</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase tracking-wide mt-1">
+            Nominations &amp; Eligibility Criteria
+          </h2>
+          <p class="text-sm sm:text-base text-white/80 mt-2 max-w-3xl">
+            Nominations are open to the public for Athletes, Coaches, Championship Teams, Alumni, and Contributors who brought lasting pride and distinction to La Plata High School.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <button onclick="openNominationModal()" class="bg-lphsCarolina hover:bg-white text-lphsNavy font-extrabold text-xs tracking-wider uppercase px-6 py-3.5 rounded-full transition shadow-md cursor-pointer">
+            Submit a Nomination
+          </button>
+          <button onclick="openBylawsModal()" class="bg-lphsNavyDark hover:bg-lphsCarolina/20 text-white border border-lphsCarolina font-bold text-xs tracking-wider uppercase px-6 py-3.5 rounded-full transition cursor-pointer">
+            View Official By-Laws
+          </button>
+        </div>
+      </div>
+
+      <!-- Criteria & Timeline Grid -->
+      <div id="eligibility" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Card 1: Two Eras -->
+        <div class="bg-lphsNavyDark/90 border border-lphsCarolina/40 rounded-2xl p-6 space-y-3">
+          <div class="text-xs font-extrabold tracking-widest uppercase text-lphsCarolina">01 • Balanced Representation</div>
+          <h3 class="font-display font-bold text-xl text-white">Historic &amp; Modern Eras</h3>
+          <p class="text-sm text-white/80 leading-relaxed">
+            We honor excellence across our entire school history by evaluating candidates within two distinct eras—the <strong>Historic Era (Pre-1979)</strong> and the <strong>Modern Era (Post-1979)</strong>—ensuring every generation of Warriors is represented.
+          </p>
+        </div>
+
+        <!-- Card 2: Waiting Periods -->
+        <div class="bg-lphsNavyDark/90 border border-lphsCarolina/40 rounded-2xl p-6 space-y-3">
+          <div class="text-xs font-extrabold tracking-widest uppercase text-lphsCarolina">02 • Eligibility Windows</div>
+          <h3 class="font-display font-bold text-xl text-white">Candidate Requirements</h3>
+          <ul class="text-sm text-white/80 space-y-2 list-disc list-inside">
+            <li><strong>Athletes &amp; Teams:</strong> Minimum of 5 years post-graduation from La Plata High School.</li>
+            <li><strong>Coaches:</strong> Retired from coaching the nominated sport for at least 2 years.</li>
+            <li><strong>Alumni &amp; Supporters:</strong> Distinguished service or collegiate/pro athletic achievement.</li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Annual Timeline -->
+        <div class="bg-lphsNavyDark/90 border border-lphsCarolina/40 rounded-2xl p-6 space-y-3">
+          <div class="text-xs font-extrabold tracking-widest uppercase text-lphsCarolina">03 • Selection Cycle</div>
+          <h3 class="font-display font-bold text-xl text-white">Annual Induction Timeline</h3>
+          <ul class="text-sm text-white/80 space-y-2">
+            <li><span class="text-lphsCarolina font-bold">March – April:</span> Public Nomination Window Open</li>
+            <li><span class="text-lphsCarolina font-bold">May:</span> Executive Committee Evaluation &amp; Voting</li>
+            <li><span class="text-lphsCarolina font-bold">June:</span> Official Inductee Class Announcement</li>
+            <li><span class="text-lphsCarolina font-bold">Fall:</span> Homecoming Weekend Induction Ceremony</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMMITTEE & FOOTER -->
+  <footer id="committee" class="w-full bg-lphsNavyDark py-16">
+    <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 space-y-12">
+      
+      <div>
+        <span class="text-xs font-bold tracking-widest uppercase text-lphsCarolina">Stewards of Warrior History</span>
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide mt-1">
+          Hall of Fame Executive Committee
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-lphsNavy/70 border border-lphsCarolina/30 rounded-xl p-4">
+          <div class="font-bold text-white text-sm">Kevin Barry</div>
+          <div class="text-xs font-semibold text-lphsCarolina mt-0.5">Committee Chair</div>
+          <p class="text-xs text-white/75 mt-2">Social Studies Dept. Chair &amp; Varsity Girls Soccer Coach (2006–Present).</p>
+        </div>
+
+        <div class="bg-lphsNavy/70 border border-lphsCarolina/30 rounded-xl p-4">
+          <div class="font-bold text-white text-sm">Chris Butler</div>
+          <div class="text-xs font-semibold text-lphsCarolina mt-0.5">Athletic Director</div>
+          <p class="text-xs text-white/75 mt-2">LPHS Athletic Director &amp; Educator since 1993; multi-sport Warrior coach.</p>
+        </div>
+
+        <div class="bg-lphsNavy/70 border border-lphsCarolina/30 rounded-xl p-4">
+          <div class="font-bold text-white text-sm">Lisa Barrett</div>
+          <div class="text-xs font-semibold text-lphsCarolina mt-0.5">Booster Club President</div>
+          <p class="text-xs text-white/75 mt-2">LPHS Class of ’97 alumna; former Warrior Field Hockey athlete.</p>
+        </div>
+
+        <div class="bg-lphsNavy/70 border border-lphsCarolina/30 rounded-xl p-4">
+          <div class="font-bold text-white text-sm">Patty Willett</div>
+          <div class="text-xs font-semibold text-lphsCarolina mt-0.5">Alumni Representative</div>
+          <p class="text-xs text-white/75 mt-2">LPHS Class of ’94; inaugural Varsity Girls Soccer player, Basketball &amp; Tennis.</p>
+        </div>
+
+        <div class="bg-lphsNavy/70 border border-lphsCarolina/30 rounded-xl p-4">
+          <div class="font-bold text-white text-sm">Matt Chisholm</div>
+          <div class="text-xs font-semibold text-lphsCarolina mt-0.5">Faculty &amp; Coaching Rep</div>
+          <p class="text-xs text-white/75 mt-2">LPHS Class of ’04; Resource Teacher, Head Tennis Coach &amp; 4-sport alum.</p>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-lphsCarolina/20 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
+        <div>
+          © 2026 La Plata High School Athletic Hall of Fame • 6035 Radio Station Rd, La Plata, MD 20646
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="mailto:kdbarry@ccboe.com" class="text-lphsCarolina hover:underline font-semibold">Contact: kdbarry@ccboe.com</a>
+          <span>•</span>
+          <span>Once a Warrior, Always a Warrior</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- INDUCTEE DIGITAL PLAQUE MODAL -->
+  <div id="plaqueModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-lphsNavy border-2 border-lphsCarolina rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-8">
+      <!-- Modal Top Header -->
+      <div class="bg-lphsNavyDark px-6 py-4 border-b border-lphsCarolina/40 flex items-center justify-between">
+        <div class="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-lphsCarolina">
+          <span id="modalClassBadge">Class of 2026</span>
+          <span>•</span>
+          <span id="modalEraBadge">Modern Era</span>
+        </div>
+        <button onclick="closePlaqueModal()" class="text-white/70 hover:text-white p-1 rounded-lg cursor-pointer" aria-label="Close modal">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row gap-6 items-start">
+          <!-- Inductee Photo / Crest Frame -->
+          <div id="modalPhotoContainer" class="w-full sm:w-44 h-48 rounded-2xl bg-white border-2 border-lphsCarolina flex items-center justify-center overflow-hidden shrink-0 p-3">
+            <img id="modalPhoto" src="" alt="" class="w-full h-full object-contain" />
+          </div>
+
+          <div class="space-y-2">
+            <div id="modalCategoryTag" class="inline-block px-3 py-1 rounded-full bg-lphsCarolina/20 border border-lphsCarolina/40 text-lphsCarolina text-xs font-bold uppercase tracking-wider">
+              Athlete
             </div>
-        </div>
-
-        <!-- Mobile Dropdown Navigation -->
-        <div id="mobile-menu" class="hidden md:hidden bg-lphsNavyDark border-t border-lphsCarolina/20 px-4 pt-3 pb-5 space-y-2">
-            <a href="#trophy-case" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-lphsNavyLight">Trophy Case</a>
-            <a href="#nominations" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-lphsNavyLight">Eligibility & Timeline</a>
-            <a href="#committee" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-white hover:bg-lphsNavyLight">Committee & Contact</a>
-            <button onclick="toggleMobileMenu(); openNominationModal();" class="w-full mt-2 bg-lphsCarolina text-lphsNavy font-bold text-sm uppercase tracking-wider px-4 py-3 rounded-lg shadow">
-                Nominate a Warrior
-            </button>
-        </div>
-    </header>
-
-    <!-- Full-Screen Hero Section (Full-Bleed Edge-to-Edge) -->
-    <section class="relative w-full min-h-[calc(100vh-5rem)] flex items-center bg-gradient-to-b from-lphsNavyDark via-lphsNavy to-lphsNavyLight text-white overflow-hidden">
-        <!-- Subtle Decorative Grid Pattern -->
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#99BADD 1px, transparent 1px); background-size: 28px 28px;"></div>
-        
-        <div class="relative w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-12 sm:py-16 lg:py-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
-                
-                <!-- Official Hall of Fame Crest Showcase -->
-                <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative group w-full max-w-lg xl:max-w-xl">
-                        <!-- Subtle Carolina Blue Ambient Glow Behind Emblem -->
-                        <div class="absolute -inset-1.5 bg-gradient-to-tr from-lphsCarolina/50 via-white/30 to-lphsCarolina/50 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-500"></div>
-                        
-                        <!-- Framed Official Crest Card -->
-                        <div class="relative bg-white rounded-3xl p-5 sm:p-7 border-4 border-lphsCarolina shadow-2xl flex flex-col items-center justify-center overflow-hidden">
-                            <div class="w-full rounded-2xl border-2 border-lphsCarolinaLight bg-white p-3 sm:p-4 flex items-center justify-center">
-                                <img 
-                                    src="La%20Plata%20HS%20Hall%20of%20Fame_2.png" 
-                                    alt="La Plata High School Athletic Hall of Fame Official Crest — Honoring a Legacy of Warrior Pride, Est. 2026" 
-                                    class="w-full h-auto max-h-80 sm:max-h-96 object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                                    onerror="handleCrestError(this, 'hero-crest-fallback')"
-                                >
-                                <svg id="hero-crest-fallback" viewBox="0 0 460 360" class="hidden w-full h-auto max-h-80 sm:max-h-96 drop-shadow-md transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="La Plata High School Athletic Hall of Fame Official Crest — Honoring a Legacy of Warrior Pride, Est. 2026">
-                                    <defs>
-                                        <path id="hero-top-text-arc" d="M 92,66 Q 230,18 368,66" />
-                                        <path id="hero-mid-text-arc" d="M 102,244 Q 230,262 358,244" />
-                                        <path id="hero-bot-text-arc" d="M 76,296 Q 230,334 384,296" />
-                                    </defs>
-
-                                    <!-- Outer Navy Shield & Carolina Blue Trim -->
-                                    <path d="M 112,68 L 230,40 L 348,68 L 348,180 C 348,258 230,312 230,312 C 230,312 112,258 112,180 Z" fill="#11234B" stroke="#99BADD" stroke-width="5"/>
-                                    <!-- Inner Crisp White Shield Field -->
-                                    <path d="M 124,76 L 230,51 L 336,76 L 336,178 C 336,247 230,296 230,296 C 230,296 124,247 124,178 Z" fill="#FFFFFF" stroke="#99BADD" stroke-width="3"/>
-
-                                    <!-- Crossed Warrior Swords -->
-                                    <g>
-                                        <polygon points="182,64 276,118 269,122 178,70" fill="#99BADD" stroke="#11234B" stroke-width="2"/>
-                                        <line x1="176" y1="77" x2="192" y2="57" stroke="#11234B" stroke-width="4" stroke-linecap="round"/>
-                                        <line x1="184" y1="67" x2="171" y2="58" stroke="#11234B" stroke-width="4.5" stroke-linecap="round"/>
-                                        <circle cx="169" cy="57" r="4.5" fill="#99BADD" stroke="#11234B" stroke-width="2"/>
-
-                                        <polygon points="278,64 184,118 191,122 282,70" fill="#99BADD" stroke="#11234B" stroke-width="2"/>
-                                        <line x1="284" y1="77" x2="268" y2="57" stroke="#11234B" stroke-width="4" stroke-linecap="round"/>
-                                        <line x1="276" y1="67" x2="289" y2="58" stroke="#11234B" stroke-width="4.5" stroke-linecap="round"/>
-                                        <circle cx="291" cy="57" r="4.5" fill="#99BADD" stroke="#11234B" stroke-width="2"/>
-                                    </g>
-
-                                    <!-- Carolina Blue Laurel Wreath Branches inside Shield -->
-                                    <g fill="#99BADD">
-                                        <path d="M 168,104 C 142,135 142,190 175,222" fill="none" stroke="#99BADD" stroke-width="2.5"/>
-                                        <ellipse cx="162" cy="112" rx="5" ry="12" transform="rotate(-48 162 112)"/>
-                                        <ellipse cx="152" cy="130" rx="5.5" ry="13" transform="rotate(-35 152 130)"/>
-                                        <ellipse cx="146" cy="150" rx="5.5" ry="13" transform="rotate(-18 146 150)"/>
-                                        <ellipse cx="146" cy="171" rx="5.5" ry="13" transform="rotate(0 146 171)"/>
-                                        <ellipse cx="152" cy="191" rx="5.5" ry="13" transform="rotate(20 152 191)"/>
-                                        <ellipse cx="163" cy="209" rx="5.5" ry="13" transform="rotate(38 163 209)"/>
-
-                                        <path d="M 292,104 C 318,135 318,190 285,222" fill="none" stroke="#99BADD" stroke-width="2.5"/>
-                                        <ellipse cx="298" cy="112" rx="5" ry="12" transform="rotate(48 298 112)"/>
-                                        <ellipse cx="308" cy="130" rx="5.5" ry="13" transform="rotate(35 308 130)"/>
-                                        <ellipse cx="314" cy="150" rx="5.5" ry="13" transform="rotate(18 314 150)"/>
-                                        <ellipse cx="314" cy="171" rx="5.5" ry="13" transform="rotate(0 314 171)"/>
-                                        <ellipse cx="308" cy="191" rx="5.5" ry="13" transform="rotate(-20 308 191)"/>
-                                        <ellipse cx="297" cy="209" rx="5.5" ry="13" transform="rotate(-38 297 209)"/>
-                                    </g>
-
-                                    <!-- Interlocking LP Varsity Monogram -->
-                                    <g font-family="Georgia, 'Times New Roman', serif" font-weight="900">
-                                        <text x="212" y="196" text-anchor="middle" font-size="88" fill="#11234B" stroke="#99BADD" stroke-width="4" paint-order="stroke">L</text>
-                                        <text x="250" y="210" text-anchor="middle" font-size="88" fill="#11234B" stroke="#99BADD" stroke-width="4" paint-order="stroke">P</text>
-                                    </g>
-
-                                    <!-- Top Curved Scroll Ribbon -->
-                                    <g>
-                                        <path d="M 82,56 Q 230,4 378,56 L 368,86 Q 230,36 92,86 Z" fill="#11234B" stroke="#99BADD" stroke-width="3.5" stroke-linejoin="round"/>
-                                        <text fill="#FFFFFF" font-family="Georgia, serif" font-weight="700" font-size="19.5" letter-spacing="1.8">
-                                            <textPath href="#hero-top-text-arc" startOffset="50%" text-anchor="middle">LA PLATA HIGH SCHOOL</textPath>
-                                        </text>
-                                    </g>
-
-                                    <!-- Middle Curved Ribbon -->
-                                    <g>
-                                        <path d="M 88,216 Q 230,238 372,216 L 364,254 Q 230,275 96,254 Z" fill="#11234B" stroke="#99BADD" stroke-width="3.5" stroke-linejoin="round"/>
-                                        <text fill="#FFFFFF" font-family="Georgia, serif" font-weight="700" font-size="18.5" letter-spacing="1.4">
-                                            <textPath href="#hero-mid-text-arc" startOffset="50%" text-anchor="middle">ATHLETIC HALL OF FAME</textPath>
-                                        </text>
-                                    </g>
-
-                                    <!-- Bottom Ribbon Tails & EST. 2026 Tag -->
-                                    <g>
-                                        <polygon points="32,272 78,266 74,296 36,302 48,286" fill="#11234B" stroke="#99BADD" stroke-width="2.5"/>
-                                        <polygon points="376,262 428,278 416,304 370,290" fill="#11234B" stroke="#99BADD" stroke-width="2.5"/>
-                                        <text x="399" y="286" text-anchor="middle" transform="rotate(16 399 286)" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.6">EST. 2026</text>
-
-                                        <path d="M 66,272 Q 230,312 394,272 L 386,304 Q 230,342 74,304 Z" fill="#11234B" stroke="#99BADD" stroke-width="3.5" stroke-linejoin="round"/>
-                                        <text fill="#FFFFFF" font-family="Georgia, serif" font-weight="700" font-size="13.5" letter-spacing="1.1">
-                                            <textPath href="#hero-bot-text-arc" startOffset="50%" text-anchor="middle">• HONORING A LEGACY OF WARRIOR PRIDE •</textPath>
-                                        </text>
-                                    </g>
-
-                                    <!-- Bottom Decorative Stars & Crossed Laurel Sprigs -->
-                                    <g>
-                                        <polygon points="148,325 151,333 159,333 153,338 155,346 148,341 141,346 143,338 137,333 145,333" fill="#11234B"/>
-                                        <polygon points="312,325 315,333 323,333 317,338 319,346 312,341 305,346 307,338 301,333 309,333" fill="#11234B"/>
-                                        <path d="M 185,330 Q 212,344 242,350" fill="none" stroke="#99BADD" stroke-width="2.5" stroke-linecap="round"/>
-                                        <path d="M 275,330 Q 248,344 218,350" fill="none" stroke="#99BADD" stroke-width="2.5" stroke-linecap="round"/>
-                                        <ellipse cx="195" cy="332" rx="4" ry="8" fill="#99BADD" transform="rotate(-35 195 332)"/>
-                                        <ellipse cx="209" cy="339" rx="4" ry="8" fill="#99BADD" transform="rotate(-25 209 339)"/>
-                                        <ellipse cx="265" cy="332" rx="4" ry="8" fill="#99BADD" transform="rotate(35 265 332)"/>
-                                        <ellipse cx="251" cy="339" rx="4" ry="8" fill="#99BADD" transform="rotate(25 251 339)"/>
-                                    </g>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Hero Copy & Quick Stats -->
-                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-                    <div class="inline-flex items-center space-x-2 bg-lphsCarolina/15 border border-lphsCarolina/40 rounded-full px-4 py-1.5">
-                        <span class="w-2 h-2 rounded-full bg-lphsCarolina animate-pulse"></span>
-                        <span class="text-lphsCarolina text-xs font-bold uppercase tracking-widest">The Heart of the County</span>
-                    </div>
-
-                    <h1 class="font-serif text-3xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight text-white">
-                        Honoring a Legacy of <span class="text-lphsCarolina">Warrior Pride</span>
-                    </h1>
-
-                    <p class="text-slate-200 text-base sm:text-lg xl:text-xl leading-relaxed max-w-3xl mx-auto lg:mx-0">
-                        La Plata High School has always been the <strong class="text-white font-semibold">"Heart of the County,"</strong> with an athletic legacy decades in the making. From the trailblazers of our Historic Era (Pre-1979) to the record-breakers of the Modern Era, we celebrate the student-athletes, coaches, and championship teams who defined Warrior excellence.
-                    </p>
-
-                    <!-- Action Buttons -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#trophy-case" class="w-full sm:w-auto text-center bg-lphsCarolina hover:bg-white text-lphsNavy font-bold px-8 py-4 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5">
-                            Explore Class of 2026
-                        </a>
-                        <button onclick="openNominationModal()" class="w-full sm:w-auto text-center bg-white/10 hover:bg-white/20 text-white border border-lphsCarolina/40 font-semibold px-8 py-4 rounded-xl transition-all">
-                            Submit a Nomination
-                        </button>
-                    </div>
-
-                    <!-- Quick Stats Banner -->
-                    <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-lphsCarolina/20">
-                        <div class="bg-lphsNavyDark/60 rounded-xl p-4 sm:p-5 border border-lphsCarolina/20">
-                            <span class="block font-serif text-2xl sm:text-4xl font-extrabold text-lphsCarolina">10</span>
-                            <span class="block text-xs sm:text-sm text-slate-300 font-medium mt-1">Inaugural Inductees</span>
-                        </div>
-                        <div class="bg-lphsNavyDark/60 rounded-xl p-4 sm:p-5 border border-lphsCarolina/20">
-                            <span class="block font-serif text-2xl sm:text-4xl font-extrabold text-white">27+</span>
-                            <span class="block text-xs sm:text-sm text-slate-300 font-medium mt-1">State Titles Represented</span>
-                        </div>
-                        <div class="bg-lphsNavyDark/60 rounded-xl p-4 sm:p-5 border border-lphsCarolina/20">
-                            <span class="block font-serif text-2xl sm:text-4xl font-extrabold text-lphsCarolina">~100</span>
-                            <span class="block text-xs sm:text-sm text-slate-300 font-medium mt-1">Years of Tradition</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interactive Digital Trophy Case Section (Full-Bleed Edge-to-Edge) -->
-    <main id="trophy-case" class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24">
-        
-        <!-- Section Header -->
-        <div class="text-center max-w-4xl mx-auto mb-12">
-            <span class="text-lphsNavy font-bold text-xs uppercase tracking-widest bg-lphsCarolina/30 px-3.5 py-1.5 rounded-full">Official Digital Archive</span>
-            <h2 class="font-serif text-3xl sm:text-4xl xl:text-5xl font-extrabold text-lphsNavy mt-4">Warrior Trophy Case</h2>
-            <p class="text-slate-600 mt-3 text-base sm:text-lg">
-                Browse the inaugural Class of 2026 inductees. Search by name, sport, or graduation year, and select any plaque to view full career statistics and induction highlights.
+            <h3 id="modalName" class="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase">
+              Inductee Name
+            </h3>
+            <p id="modalSubtitle" class="text-sm font-semibold text-lphsCarolina">
+              Graduation Year / Sport
             </p>
+            <p id="modalBio" class="text-sm text-white/85 leading-relaxed pt-2">
+              Full induction biography goes here.
+            </p>
+          </div>
         </div>
 
-        <!-- Search & Filter Controls -->
-        <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-6 mb-10 space-y-5">
-            
-            <!-- Top Row: Search Input & Class Dropdown -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-                <div class="md:col-span-8 relative">
-                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
-                    </div>
-                    <input 
-                        type="text" 
-                        id="search-input" 
-                        oninput="filterInductees()"
-                        placeholder="Search by name, sport (e.g. Wrestling, Track), year, or record..." 
-                        class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lphsNavy focus:border-transparent transition-all"
-                    >
-                </div>
-
-                <!-- Class Year Selector (Scalable for Class of 2027+) -->
-                <div class="md:col-span-4">
-                    <label for="class-filter" class="sr-only">Filter by Induction Class</label>
-                    <select 
-                        id="class-filter" 
-                        onchange="filterInductees()"
-                        class="w-full py-3 px-4 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-lphsNavy focus:outline-none focus:ring-2 focus:ring-lphsNavy transition-all"
-                    >
-                        <option value="All">All Induction Classes</option>
-                        <option value="Class of 2026" selected>Class of 2026 (Inaugural)</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Filter Pills Row: Category & Era -->
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pt-2 border-t border-slate-100">
-                
-                <!-- Category Pills -->
-                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by Category">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Category:</span>
-                    <button onclick="setCategoryFilter('All')" data-cat="All" class="cat-pill active-pill px-3.5 py-2 rounded-lg text-xs font-bold transition-all bg-lphsNavy text-white shadow-sm">
-                        All (10)
-                    </button>
-                    <button onclick="setCategoryFilter('Athletes')" data-cat="Athletes" class="cat-pill px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-lphsCarolina/30 hover:text-lphsNavy">
-                        Athletes (6)
-                    </button>
-                    <button onclick="setCategoryFilter('Coaches')" data-cat="Coaches" class="cat-pill px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-lphsCarolina/30 hover:text-lphsNavy">
-                        Coaches (3)
-                    </button>
-                    <button onclick="setCategoryFilter('Championship Teams')" data-cat="Championship Teams" class="cat-pill px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-lphsCarolina/30 hover:text-lphsNavy">
-                        Championship Teams (1)
-                    </button>
-                </div>
-
-                <!-- Era Pills -->
-                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by Era">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Era:</span>
-                    <button onclick="setEraFilter('All')" data-era="All" class="era-pill px-3.5 py-2 rounded-lg text-xs font-bold transition-all bg-lphsCarolina text-lphsNavy shadow-sm">
-                        All Eras
-                    </button>
-                    <button onclick="setEraFilter('Historic Era (Pre-1979)')" data-era="Historic Era (Pre-1979)" class="era-pill px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-lphsCarolina/30 hover:text-lphsNavy">
-                        Historic (Pre-1979)
-                    </button>
-                    <button onclick="setEraFilter('Modern Era (Post-1979)')" data-era="Modern Era (Post-1979)" class="era-pill px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-lphsCarolina/30 hover:text-lphsNavy">
-                        Modern (Post-1979)
-                    </button>
-                </div>
-            </div>
+        <!-- Verified Career Highlights -->
+        <div class="bg-lphsNavyDark/80 border border-lphsCarolina/30 rounded-2xl p-5">
+          <h4 class="text-xs font-extrabold tracking-widest uppercase text-lphsCarolina mb-3">
+            Career Highlights &amp; Verified Honors
+          </h4>
+          <ul id="modalBullets" class="space-y-2 text-sm text-white/90">
+            <!-- Populated dynamically -->
+          </ul>
         </div>
 
-        <!-- Results Counter & Reset -->
-        <div class="flex justify-between items-center mb-6 px-1">
-            <p id="results-count" class="text-sm font-semibold text-slate-600">Showing 10 Inductees</p>
-            <button id="reset-filters-btn" onclick="resetFilters()" class="hidden text-xs font-bold text-lphsNavy hover:text-blue-700 underline">
-                Reset All Filters
-            </button>
-        </div>
-
-        <!-- Inductee Grid Container (Scales cleanly up to 4 columns on wide screens) -->
-        <div id="inductees-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 sm:gap-8">
-            <!-- Populated dynamically via JavaScript -->
-        </div>
-
-        <!-- Empty State -->
-        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
-            <svg class="w-12 h-12 text-slate-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        <!-- Modal Footer Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button
+            id="copyShareBtn"
+            onclick="copyPlaqueLink()"
+            class="inline-flex items-center gap-2 bg-lphsCarolina hover:bg-white text-lphsNavy font-extrabold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
             </svg>
-            <h3 class="font-serif text-lg font-bold text-lphsNavy">No Inductees Found</h3>
-            <p class="text-slate-500 text-sm mt-1">Try clearing your search term or switching category filters.</p>
-            <button onclick="resetFilters()" class="mt-4 bg-lphsNavy text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-lg hover:bg-lphsNavyLight transition-colors">
-                Show All Inductees
-            </button>
-        </div>
-    </main>
+            <span id="copyShareText">Copy Direct Plaque Link</span>
+          </button>
 
-    <!-- Nomination & Eligibility Hub (Full-Bleed Edge-to-Edge) -->
-    <section id="nominations" class="w-full bg-lphsNavy text-white py-16 sm:py-24 border-t-4 border-lphsCarolina">
-        <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-            
-            <div class="text-center max-w-4xl mx-auto mb-14">
-                <span class="text-lphsNavy font-bold text-xs uppercase tracking-widest bg-lphsCarolina px-3.5 py-1.5 rounded-full">Perpetuating the Legacy</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-white mt-4">Nominations & Eligibility</h2>
-                <p class="text-slate-300 mt-3 text-base sm:text-lg">
-                    Help us preserve Warrior history. Community members, alumni, and coaches are invited annually to nominate deserving candidates for future Hall of Fame classes.
+          <button onclick="closePlaqueModal()" class="text-xs font-bold uppercase tracking-wider text-lphsCarolina hover:text-white px-4 py-2 cursor-pointer">
+            Close Plaque
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOMINATION MODAL -->
+  <div id="nominationModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-lphsNavy border-2 border-lphsCarolina rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl my-8">
+      <div class="bg-lphsNavyDark px-6 py-4 border-b border-lphsCarolina/40 flex items-center justify-between">
+        <span class="font-display font-bold text-base text-white uppercase tracking-wider">Submit a Hall of Fame Nomination</span>
+        <button onclick="closeNominationModal()" class="text-white/70 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="submitNominationEmail(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-lphsCarolina mb-1">Nominee Full Name / Team</label>
+          <input id="nomName" required type="text" placeholder="e.g., Jane Doe (Class of 2012)" class="w-full bg-lphsNavyDark border border-lphsCarolina/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-lphsCarolina" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-lphsCarolina mb-1">Category</label>
+            <select id="nomCategory" class="w-full bg-lphsNavyDark border border-lphsCarolina/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-lphsCarolina">
+              <option>Student-Athlete (5+ yrs post-grad)</option>
+              <option>Championship Team (5+ yrs post-grad)</option>
+              <option>Coach (2+ yrs retired from sport)</option>
+              <option>Alumni / Contributor</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-lphsCarolina mb-1">Graduation Year / Tenure</label>
+            <input id="nomYear" required type="text" placeholder="e.g., Class of 2012" class="w-full bg-lphsNavyDark border border-lphsCarolina/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-lphsCarolina" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-lphsCarolina mb-1">Key Achievements, Stats &amp; Honors</label>
+          <textarea id="nomSummary" required rows="4" placeholder="Include State/Regional/SMAC championships, school records, All-State honors, and collegiate/professional accolades..." class="w-full bg-lphsNavyDark border border-lphsCarolina/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-lphsCarolina"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-lphsCarolina mb-1">Your Name &amp; Contact Info</label>
+          <input id="nomSubmitter" required type="text" placeholder="Your Name • Phone or Email" class="w-full bg-lphsNavyDark border border-lphsCarolina/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-lphsCarolina" />
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeNominationModal()" class="text-xs font-bold uppercase tracking-wider text-lphsCarolina px-4 py-2 cursor-pointer">Cancel</button>
+          <button type="submit" class="bg-lphsCarolina hover:bg-white text-lphsNavy font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-full transition cursor-pointer">
+            Prepare Email to Committee
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BY-LAWS MODAL -->
+  <div id="bylawsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-lphsNavy border-2 border-lphsCarolina rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl my-8">
+      <div class="bg-lphsNavyDark px-6 py-4 border-b border-lphsCarolina/40 flex items-center justify-between">
+        <span class="font-display font-bold text-base text-white uppercase tracking-wider">LPHS Athletic Hall of Fame By-Laws Summary</span>
+        <button onclick="closeBylawsModal()" class="text-white/70 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-white/85 leading-relaxed max-h-[70vh] overflow-y-auto">
+        <p><strong class="text-lphsCarolina">Article I – Purpose:</strong> To recognize and honor student-athletes, coaches, championship teams, and contributors who have brought lasting pride, honor, and distinction to La Plata High School athletics.</p>
+        <p><strong class="text-lphsCarolina">Article II – Categories &amp; Eras:</strong> Nominees are evaluated across Historic (Pre-1979) and Modern (Post-1979) eras to preserve balanced representation across all decades of Warrior sports.</p>
+        <p><strong class="text-lphsCarolina">Article III – Eligibility Rules:</strong> Student-athletes and teams become eligible five (5) years after graduation. Coaches become eligible two (2) years after retiring from coaching the nominated sport at LPHS.</p>
+        <p><strong class="text-lphsCarolina">Article IV – Selection &amp; Voting:</strong> All public nominations remain active on file for committee review. Final induction classes are selected annually each May by vote of the Executive Committee.</p>
+      </div>
+      <div class="bg-lphsNavyDark px-6 py-4 border-t border-lphsCarolina/30 text-right">
+        <button onclick="closeBylawsModal()" class="bg-lphsCarolina text-lphsNavy font-extrabold text-xs uppercase tracking-wider px-5 py-2 rounded-full cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA-DRIVEN INDUCTEE DATABASE & APP LOGIC -->
+  <script>
+    const CREST_PRIMARY = "images/La%20Plata%20HS%20Hall%20of%20Fame.png";
+    const CREST_FALLBACK = "images/La Plata HS Hall of Fame.png";
+
+    function handleCrestError(imgEl) {
+      if (!imgEl.dataset.triedFallback) {
+        imgEl.dataset.triedFallback = "true";
+        imgEl.src = CREST_FALLBACK;
+      } else {
+        imgEl.classList.add("hidden");
+        const svg = imgEl.nextElementSibling;
+        if (svg) svg.classList.remove("hidden");
+      }
+    }
+
+    // Scalable Inductee Database (Add Class of 2027 entries directly here)
+    const INDUCTEES = [
+      {
+        id: "1977-girls-basketball",
+        name: "1977 Girls Basketball Team",
+        subtitle: "1977 MPSSAA State Champions • 21–1 Record",
+        classYear: "2026",
+        category: "Team",
+        era: "Historic",
+        sports: ["Basketball"],
+        photo: CREST_PRIMARY,
+        summary: "Captured the first MPSSAA State Championship in La Plata High School history with a dominant 21–1 season.",
+        bio: "The 1977 Girls Basketball Team stands forever as the very first MPSSAA State Champions in La Plata High School history. Finishing their historic campaign with an extraordinary 21–1 record, this trailblazing squad swept SMAC and district competition and set the standard for team athletic excellence at LPHS.",
+        bullets: [
+          "1st MPSSAA State Championship Team in La Plata High School history",
+          "Capped a historic, dominant season with an extraordinary 21–1 record",
+          "SMAC & District Champions, defeating powerhouse opponents on their title run",
+          "Pioneered women's athletics at LPHS and inspired generations of Warrior teams"
+        ]
+      },
+      {
+        id: "don-money",
+        name: "Don Money",
+        subtitle: "Class of 1965 • Baseball",
+        classYear: "2026",
+        category: "Athlete",
+        era: "Historic",
+        sports: ["Baseball"],
+        photo: CREST_PRIMARY,
+        summary: "4-time MLB All-Star, 16-year Big League veteran, and LPHS .512 senior batting star.",
+        bio: "A 1965 La Plata graduate, Don Money put Warrior baseball on the national map. After hitting .512 and striking out 62 batters his senior year at LPHS, he went on to a 16-year Major League Baseball career with the Philadelphia Phillies and Milwaukee Brewers, earning four All-Star selections and setting an MLB record with 86 consecutive errorless games at third base.",
+        bullets: [
+          "4-Time Major League Baseball All-Star (Philadelphia Phillies & Milwaukee Brewers)",
+          "Played 16 Big League seasons; set MLB record with 86 consecutive errorless games at 3B",
+          "Senior year at LPHS: .512 batting average, 4 wins, and 62 strikeouts on the mound",
+          "Inducted into the Milwaukee Brewers Wall of Honor; hit 1st HR in Veterans Stadium history"
+        ]
+      },
+      {
+        id: "matt-dyson",
+        name: "Matt Dyson",
+        subtitle: "Class of 1990 • Football, Basketball, Soccer, Track",
+        classYear: "2026",
+        category: "Athlete",
+        era: "Modern",
+        sports: ["Football", "Basketball", "Soccer", "Track & Field"],
+        photo: CREST_PRIMARY,
+        summary: "4-sport Warrior star, 1990 Discus State Champion, All-Big Ten Linebacker at Michigan, and NFL draft pick.",
+        bio: "One of the most versatile athletes in Charles County history, Matt Dyson starred in four sports at La Plata High School and won the 1990 MPSSAA State Championship in the discus. He continued his career at the University of Michigan, earning First-Team All-Big Ten honors and 1994 Holiday Bowl Defensive MVP before being drafted by the Oakland Raiders in 1995.",
+        bullets: [
+          "4-Sport LPHS Athlete (Football, Basketball, Soccer, Track & Field)",
+          "1990 MPSSAA State Champion in the discus",
+          "1st-Team All-Big Ten Linebacker & 1994 Holiday Bowl Defensive MVP at University of Michigan",
+          "1995 NFL Draft Pick by the Oakland Raiders"
+        ]
+      },
+      {
+        id: "tom-ross",
+        name: "Tom Ross",
+        subtitle: "Class of 1990 • Cross Country & Track",
+        classYear: "2026",
+        category: "Athlete",
+        era: "Modern",
+        sports: ["Cross Country", "Track & Field"],
+        photo: CREST_PRIMARY,
+        summary: "3-time Class 4A State Champion distance runner, Penn State NCAA D1 athlete, and Brooks Running CFO.",
+        bio: "Competing under Coach Richard Williams, Tom Ross dominated Maryland distance running—capturing three individual Class 4A State Championships across Cross Country, Indoor 1600m, and Outdoor 1600m. He ran Division I track and cross country at Penn State University and went on to serve as Chief Financial Officer for Brooks Running.",
+        bullets: [
+          "3-Time Individual Class 4A State Champion (1989 Cross Country, 1990 Indoor & Outdoor 1600m)",
+          "Multi-time All-Met, Regional, and SMAC distance champion",
+          "NCAA Division I cross country and track runner at Penn State University",
+          "Chief Financial Officer for Brooks Running"
+        ]
+      },
+      {
+        id: "titus-green",
+        name: "Titus Green",
+        subtitle: "Class of 2001 • Football & Track",
+        classYear: "2026",
+        category: "Athlete",
+        era: "Modern",
+        sports: ["Football", "Track & Field"],
+        photo: CREST_PRIMARY,
+        summary: "2x MPSSAA Track State Champion (200m & Long Jump school record 23' 0.75\") and All-SMAC Running Back.",
+        bio: "A 2001 graduate, Titus Green delivered explosive two-sport dominance—earning All-SMAC and All-County honors on the football field while capturing MPSSAA State Championships in both the 200-meter dash and the Long Jump, where his winning leap of 23 ft 0 3/4 in set a school record that stood for over two decades.",
+        bullets: [
+          "2x MPSSAA State Champion in Track & Field (200m Dash & Long Jump)",
+          "Set the LPHS Long Jump school record with a leap of 23 ft 0 3/4 in",
+          "All-SMAC & All-County Running Back; led Warriors to postseason contention",
+          "Collegiate football player at Virginia Military Institute (VMI) & community youth coach"
+        ]
+      },
+      {
+        id: "eric-jobe",
+        name: "Eric Jobe",
+        subtitle: "Class of 2006 • Wrestling & Football",
+        classYear: "2026",
+        category: "Athlete",
+        era: "Modern",
+        sports: ["Wrestling", "Football"],
+        photo: CREST_PRIMARY,
+        summary: "MPSSAA State Champion wrestler, 2x State Medalist, and All-SMAC two-way football standout.",
+        bio: "Eric Jobe set a benchmark for physical toughness and multi-sport leadership at La Plata. A dominant two-way All-SMAC and All-County football player, Eric also made history on the mat—winning Regional titles, earning two state medals, and capturing an MPSSAA State Championship in 2006 before playing offensive line at West Virginia University.",
+        bullets: [
+          "MPSSAA State Champion wrestler (Class of 2006)",
+          "Regional Champion & 2x State Medalist on the mat",
+          "All-SMAC & All-County Football Player as a dominant two-way force",
+          "Collegiate offensive lineman at West Virginia University"
+        ]
+      },
+      {
+        id: "lillian-reese",
+        name: "Lillian Reese",
+        subtitle: "Class of 2016 • Track & Field",
+        classYear: "2026",
+        category: "Athlete",
+        era: "Modern",
+        sports: ["Track & Field"],
+        photo: CREST_PRIMARY,
+        summary: "4-time MPSSAA Individual State Champion across Triple, High, and Long Jump; 18 career titles.",
+        bio: "Lillian Reese redefined horizontal and vertical jumping excellence at La Plata High School. She captured four MPSSAA Individual State Championships across the Triple Jump, High Jump, and Long Jump, amassed 18 individual regional and conference titles, and placed 9th nationally in the Pentathlon at New Balance Indoor Nationals.",
+        bullets: [
+          "4-Time MPSSAA Individual State Champion (Triple Jump, High Jump, Long Jump)",
+          "18-Time Regional & SMAC Individual Champion across field events",
+          "16-Time Championship Runner-Up in Maryland state and regional competition",
+          "9th place in Pentathlon at New Balance Indoor Nationals; LPHS Female Athlete of the Year"
+        ]
+      },
+      {
+        id: "don-cooke",
+        name: "Don Cooke",
+        subtitle: "Coach, Athletic Director & Principal • 26 Years at LPHS",
+        classYear: "2026",
+        category: "Coach",
+        era: "Historic",
+        sports: ["Baseball", "Administration"],
+        photo: CREST_PRIMARY,
+        summary: "4x SMAC Baseball Coach of the Year, 26 years at LPHS, MPSSAA President, and MSADA Hall of Famer.",
+        bio: "Don Cooke dedicated 26 years to La Plata High School as Head Baseball Coach (1974–1980), Athletic Director, and Principal. Named SMAC Coach of the Year four times, he later served as Charles County Supervisor of Athletics and MPSSAA President—championing the statewide 'Minds in Motion' scholar-athlete award.",
+        bullets: [
+          "Head Baseball Coach (1974–1980) & 4-Time SMAC Coach of the Year",
+          "Served 26 years at LPHS as Coach, Athletic Director, and Principal",
+          "MPSSAA President; championed creation of the statewide 'Minds in Motion' award",
+          "Inducted into the Maryland State Athletic Directors Association Hall of Fame (1996)"
+        ]
+      },
+      {
+        id: "todd-sharp",
+        name: "Todd Sharp",
+        subtitle: "Head Wrestling Coach (2000–2011) • 185–20 Record",
+        classYear: "2026",
+        category: "Coach",
+        era: "Modern",
+        sports: ["Wrestling"],
+        photo: CREST_PRIMARY,
+        summary: "185–20 dual record, 6 Maryland State Team Championships, 9 SMAC titles, and 7 individual State Champs.",
+        bio: "From 2000 to 2011, Coach Todd Sharp built La Plata Wrestling into a statewide powerhouse. Posting an extraordinary 185–20 dual-meet record, his teams captured six Maryland State Team Championships (3 Dual Meet, 3 State Tournament), eight South Regional titles, and nine SMAC crowns while producing LPHS's first seven individual state champions.",
+        bullets: [
+          "Head Wrestling Coach (2000–2011) with a staggering 185–20 career dual record",
+          "6 Maryland State Team Championships (3 Dual Meet, 3 State Tournament) & 9 SMAC Titles",
+          "Coached La Plata's first 7 individual State Champion wrestlers",
+          "8 South Regional Tournament team championships"
+        ]
+      },
+      {
+        id: "richard-williams",
+        name: "Coach Richard E. Williams",
+        subtitle: "Cross Country & Track Coach (1978–2016) • 38 Years",
+        classYear: "2026",
+        category: "Coach",
+        era: "Modern",
+        sports: ["Cross Country", "Track & Field"],
+        photo: CREST_PRIMARY,
+        summary: "4 State Team Titles, 16 Regional Titles, 31 SMAC Championships, and 20 Individual State Champions.",
+        bio: "Across nearly four decades (1978–2016) leading La Plata Cross Country, Indoor Track, and Outdoor Track, Coach Richard E. Williams established an unmatched dynasty of mentorship and distance/field excellence—capturing 31 SMAC team titles, 16 Regional crowns, and 4 State Team Championships while developing 20 individual state champions.",
+        bullets: [
+          "Head Coach for Cross Country, Indoor Track, and Outdoor Track (1978–2016)",
+          "4 State Team Championships & 1 State Team Runner-Up finish",
+          "16 Regional Team Titles & 15 Regional Team Runner-Up finishes",
+          "31 SMAC Team Championships & 17 SMAC Team Runner-Up finishes",
+          "Coached 20 Individual State Champions and 17 All-Met selections over nearly 4 decades"
+        ]
+      }
+    ];
+
+    let activeFilter = "ALL";
+    let activeClass = "2026";
+    let searchQuery = "";
+    let currentPlaqueId = null;
+
+    function renderInductees() {
+      const grid = document.getElementById("inducteeGrid");
+      const emptyState = document.getElementById("emptyState");
+
+      const filtered = INDUCTEES.filter(person => {
+        const matchesClass = activeClass === "ALL" || person.classYear === activeClass;
+        const matchesFilter =
+          activeFilter === "ALL" ||
+          person.category === activeFilter ||
+          person.era === activeFilter;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          person.name.toLowerCase().includes(q) ||
+          person.subtitle.toLowerCase().includes(q) ||
+          person.summary.toLowerCase().includes(q) ||
+          person.sports.some(s => s.toLowerCase().includes(q));
+
+        return matchesClass && matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered
+        .map(
+          person => `
+          <article
+            onclick="openPlaqueModal('${person.id}')"
+            class="card-hover bg-lphsNavy border border-lphsCarolina/40 rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <!-- Card Top Photo / Crest Frame -->
+              <div class="h-48 bg-white p-4 border-b border-lphsCarolina/40 flex items-center justify-center relative overflow-hidden">
+                <img
+                  src="${person.photo}"
+                  alt="${person.name}"
+                  class="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+                  onerror="handleCrestError(this)"
+                />
+                <span class="absolute top-3 left-3 bg-lphsNavy text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border border-lphsCarolina">
+                  ${person.category}
+                </span>
+                <span class="absolute top-3 right-3 bg-lphsCarolina text-lphsNavy text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                  Class of ${person.classYear}
+                </span>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-5 space-y-2">
+                <h3 class="font-display font-bold text-lg text-white group-hover:text-lphsCarolina transition uppercase leading-snug">
+                  ${person.name}
+                </h3>
+                <p class="text-xs font-semibold text-lphsCarolina">
+                  ${person.subtitle}
                 </p>
+                <p class="text-xs text-white/80 leading-relaxed pt-1">
+                  ${person.summary}
+                </p>
+              </div>
             </div>
 
-            <!-- Eligibility & Eras Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14">
-                
-                <!-- Card 1: Two Distinct Eras -->
-                <div class="bg-lphsNavyDark/80 border border-lphsCarolina/25 rounded-2xl p-6 sm:p-8 shadow-xl">
-                    <div class="w-12 h-12 rounded-xl bg-lphsCarolina/20 flex items-center justify-center text-lphsCarolina mb-5">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-white mb-3">Two Distinct Eras</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                        To ensure every generation of Warriors is represented fairly, nominees are evaluated within two historical eras:
-                    </p>
-                    <ul class="space-y-2.5 text-sm">
-                        <li class="flex items-start space-x-2.5">
-                            <span class="text-lphsCarolina font-bold">•</span>
-                            <span><strong class="text-lphsCarolina">Historic Era (Pre-1979):</strong> Honoring our foundational pioneers and early trailblazers.</span>
-                        </li>
-                        <li class="flex items-start space-x-2.5">
-                            <span class="text-lphsCarolina font-bold">•</span>
-                            <span><strong class="text-lphsCarolina">Modern Era (Post-1979):</strong> Celebrating championship dynasties and record-breakers.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Card 2: Path to Induction -->
-                <div class="bg-lphsNavyDark/80 border border-lphsCarolina/25 rounded-2xl p-6 sm:p-8 shadow-xl">
-                    <div class="w-12 h-12 rounded-xl bg-lphsCarolina/20 flex items-center justify-center text-lphsCarolina mb-5">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-white mb-3">Path to Induction</h3>
-                    <ul class="space-y-3 text-sm text-slate-300">
-                        <li class="flex items-start space-x-2.5">
-                            <span class="text-lphsCarolina font-bold">✓</span>
-                            <span><strong class="text-white">Athletes & Teams:</strong> Eligible a minimum of <span class="text-lphsCarolina font-semibold">5 years</span> post-graduation.</span>
-                        </li>
-                        <li class="flex items-start space-x-2.5">
-                            <span class="text-lphsCarolina font-bold">✓</span>
-                            <span><strong class="text-white">Coaches:</strong> Eligible <span class="text-lphsCarolina font-semibold">2+ years</span> after retiring from coaching that sport at LPHS.</span>
-                        </li>
-                        <li class="flex items-start space-x-2.5">
-                            <span class="text-lphsCarolina font-bold">✓</span>
-                            <span><strong class="text-white">Alumni & Supporters:</strong> Significant impact on LPHS athletics or distinguished collegiate, professional, or international achievement.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Card 3: Standard of Excellence -->
-                <div class="bg-lphsNavyDark/80 border border-lphsCarolina/25 rounded-2xl p-6 sm:p-8 shadow-xl">
-                    <div class="w-12 h-12 rounded-xl bg-lphsCarolina/20 flex items-center justify-center text-lphsCarolina mb-5">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
-                        </svg>
-                    </div>
-                    <h3 class="font-serif text-xl font-bold text-white mb-3">Standard of Excellence</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                        The Executive Committee evaluates verified athletic accomplishments, character, and lasting contributions to La Plata High School:
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="text-xs bg-white/10 text-lphsCarolina px-2.5 py-1 rounded-md font-medium">State & Regional Titles</span>
-                        <span class="text-xs bg-white/10 text-lphsCarolina px-2.5 py-1 rounded-md font-medium">All-State / All-Met</span>
-                        <span class="text-xs bg-white/10 text-lphsCarolina px-2.5 py-1 rounded-md font-medium">All-SMAC Honors</span>
-                        <span class="text-xs bg-white/10 text-lphsCarolina px-2.5 py-1 rounded-md font-medium">School Record Holders</span>
-                        <span class="text-xs bg-white/10 text-lphsCarolina px-2.5 py-1 rounded-md font-medium">Collegiate / Pro Distinction</span>
-                    </div>
-                </div>
+            <!-- Card Footer -->
+            <div class="px-5 py-3.5 bg-lphsNavyDark/60 border-t border-lphsCarolina/20 flex items-center justify-between text-xs font-bold text-lphsCarolina group-hover:text-white transition">
+              <span>View Digital Plaque</span>
+              <span>→</span>
             </div>
+          </article>
+        `
+        )
+        .join("");
+    }
 
-            <!-- Annual Hall of Fame Timeline -->
-            <div class="bg-white/5 border border-lphsCarolina/20 rounded-2xl p-6 sm:p-10">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-                    <div>
-                        <h3 class="font-serif text-2xl font-bold text-white">Annual Selection Timeline</h3>
-                        <p class="text-slate-300 text-sm mt-1">Four key milestones leading to our annual Fall Induction Ceremony.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-3">
-                        <button onclick="openBylawsModal()" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold uppercase tracking-wider px-4 py-3 rounded-xl transition-all">
-                            Read By-Laws
-                        </button>
-                        <button onclick="openNominationModal()" class="bg-lphsCarolina hover:bg-white text-lphsNavy text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-xl shadow-lg transition-all">
-                            Submit a Nomination
-                        </button>
-                    </div>
-                </div>
+    // Filter Pill Listeners
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("active", "bg-lphsCarolina", "text-lphsNavy", "font-extrabold");
+          b.classList.add("bg-lphsNavy", "text-white", "border", "border-lphsCarolina/40", "font-bold");
+        });
+        btn.classList.add("active", "bg-lphsCarolina", "text-lphsNavy", "font-extrabold");
+        btn.classList.remove("bg-lphsNavy", "text-white", "border", "border-lphsCarolina/40", "font-bold");
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <div class="bg-lphsNavyDark p-5 rounded-xl border-l-4 border-lphsCarolina">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-lphsCarolina">March – April</span>
-                        <h4 class="font-serif font-bold text-white text-base mt-1">Public Nomination Window</h4>
-                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Community submits nominations for Athletes, Coaches, Teams, Alumni, and Contributors.</p>
-                    </div>
-                    <div class="bg-lphsNavyDark p-5 rounded-xl border-l-4 border-lphsCarolina">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-lphsCarolina">May</span>
-                        <h4 class="font-serif font-bold text-white text-base mt-1">Committee Evaluation</h4>
-                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Executive Committee reviews all submissions, verifies records, and selects the incoming class.</p>
-                    </div>
-                    <div class="bg-lphsNavyDark p-5 rounded-xl border-l-4 border-white">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-lphsCarolinaLight">June</span>
-                        <h4 class="font-serif font-bold text-white text-base mt-1">Inductee Announcement</h4>
-                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">The newest Hall of Fame class is formally announced to the La Plata community.</p>
-                    </div>
-                    <div class="bg-lphsNavyDark p-5 rounded-xl border-l-4 border-white">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-lphsCarolinaLight">Fall</span>
-                        <h4 class="font-serif font-bold text-white text-base mt-1">Induction Ceremony</h4>
-                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">Formal ceremony and halftime stadium recognition celebrating their enduring impact.</p>
-                    </div>
-                </div>
-            </div>
+        activeFilter = btn.dataset.filter;
+        renderInductees();
+      });
+    });
 
-        </div>
-    </section>
+    // Search & Class Listeners
+    document.getElementById("navSearchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      document.getElementById("mobileSearchInput").value = searchQuery;
+      renderInductees();
+    });
 
-    <!-- Hall of Fame Committee & Contact Footer (Full-Bleed Edge-to-Edge) -->
-    <footer id="committee" class="w-full bg-lphsNavyDark text-slate-300 pt-16 pb-12 border-t border-lphsCarolina/20">
-        <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-            
-            <div class="mb-12">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-lphsCarolina/20 pb-6 mb-8">
-                    <div>
-                        <span class="text-lphsCarolina text-xs font-bold uppercase tracking-widest">Governance & Stewardship</span>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1">Hall of Fame Committee</h2>
-                    </div>
-                    <div class="mt-4 sm:mt-0 text-sm">
-                        <span class="text-slate-400">Questions or Historical Records?</span>
-                        <a href="mailto:kdbarry@ccboe.com" class="ml-1.5 text-lphsCarolina hover:text-white font-semibold underline">kdbarry@ccboe.com</a>
-                    </div>
-                </div>
+    document.getElementById("mobileSearchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      document.getElementById("navSearchInput").value = searchQuery;
+      renderInductees();
+    });
 
-                <!-- Committee Members Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    
-                    <!-- Kevin Barry -->
-                    <div class="bg-lphsNavy/60 border border-lphsCarolina/15 rounded-xl p-5">
-                        <div class="flex items-center justify-between mb-1">
-                            <h3 class="font-serif font-bold text-white text-base">Kevin Barry</h3>
-                            <span class="text-[11px] font-bold uppercase tracking-wider bg-lphsCarolina text-lphsNavyDark px-2.5 py-0.5 rounded-full">Committee Chair</span>
-                        </div>
-                        <p class="text-xs text-slate-300 leading-relaxed mt-2">
-                            Social Studies Department Chair and Teacher at La Plata High School; Girls Varsity Soccer Coach (2006–Present).
-                        </p>
-                    </div>
+    document.getElementById("classSelect").addEventListener("change", e => {
+      activeClass = e.target.value;
+      renderInductees();
+    });
 
-                    <!-- Chris Butler -->
-                    <div class="bg-lphsNavy/60 border border-lphsCarolina/15 rounded-xl p-5">
-                        <h3 class="font-serif font-bold text-white text-base mb-1">Chris Butler</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed mt-2">
-                            Current Athletic Director and educator since 1993; Former Head Coach for Boys and Girls Soccer; Former Swimming and Baseball Coach.
-                        </p>
-                    </div>
+    function resetFilters() {
+      activeFilter = "ALL";
+      activeClass = "ALL";
+      searchQuery = "";
+      document.getElementById("navSearchInput").value = "";
+      document.getElementById("mobileSearchInput").value = "";
+      document.getElementById("classSelect").value = "ALL";
+      document.querySelector('.filter-btn[data-filter="ALL"]').click();
+    }
 
-                    <!-- Matt Chisholm -->
-                    <div class="bg-lphsNavy/60 border border-lphsCarolina/15 rounded-xl p-5">
-                        <h3 class="font-serif font-bold text-white text-base mb-1">Matt Chisholm</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed mt-2">
-                            LPHS Class of '04 and current Resource Teacher; Head Varsity Tennis Coach; former four-sport athlete in Soccer, Cross Country, Indoor Track, and Tennis.
-                        </p>
-                    </div>
+    // Plaque Modal Functions
+    function openPlaqueModal(id) {
+      const person = INDUCTEES.find(p => p.id === id);
+      if (!person) return;
 
-                    <!-- Patty Willett -->
-                    <div class="bg-lphsNavy/60 border border-lphsCarolina/15 rounded-xl p-5">
-                        <h3 class="font-serif font-bold text-white text-base mb-1">Patty Willett</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed mt-2">
-                            LPHS Class of '94; four-year soccer player and member of the inaugural Varsity Girls Soccer team, as well as a multi-sport athlete in Basketball and Tennis.
-                        </p>
-                    </div>
+      currentPlaqueId = id;
+      history.replaceState(null, "", `#plaque-${id}`);
 
-                    <!-- Lisa Barrett -->
-                    <div class="bg-lphsNavy/60 border border-lphsCarolina/15 rounded-xl p-5">
-                        <h3 class="font-serif font-bold text-white text-base mb-1">Lisa Barrett</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed mt-2">
-                            LPHS Class of '97 and current LPHS Athletic Booster Club President; former athlete for the Warrior Field Hockey program.
-                        </p>
-                    </div>
+      document.getElementById("modalClassBadge").textContent = `Class of ${person.classYear}`;
+      document.getElementById("modalEraBadge").textContent = `${person.era} Era`;
+      document.getElementById("modalCategoryTag").textContent = person.category;
+      document.getElementById("modalName").textContent = person.name;
+      document.getElementById("modalSubtitle").textContent = person.subtitle;
+      document.getElementById("modalBio").textContent = person.bio;
 
-                    <!-- Booster Club Support Card -->
-                    <div class="bg-gradient-to-br from-lphsNavyLight to-lphsNavy border border-lphsCarolina/30 rounded-xl p-5 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-lphsCarolina">Support Current Warriors</span>
-                            <h3 class="font-serif font-bold text-white text-base mt-1">LPHS Athletic Boosters</h3>
-                            <p class="text-xs text-slate-200 leading-relaxed mt-1.5">
-                                Supporting student-athletes and facility upgrades, including the LPHS Weight Room Renovation Project.
-                            </p>
-                        </div>
-                        <button onclick="openBylawsModal()" class="mt-3 text-left text-xs font-bold text-lphsCarolina hover:text-white inline-flex items-center">
-                            View Hall of Fame By-Laws &rarr;
-                        </button>
-                    </div>
+      const photoEl = document.getElementById("modalPhoto");
+      photoEl.src = person.photo;
+      photoEl.alt = person.name;
 
-                </div>
-            </div>
+      document.getElementById("modalBullets").innerHTML = person.bullets
+        .map(b => `<li class="flex items-start gap-2.5"><span class="text-lphsCarolina font-bold">▪</span><span>${b}</span></li>`)
+        .join("");
 
-            <!-- Bottom Copyright Bar -->
-            <div class="pt-8 border-t border-lphsCarolina/15 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
-                <p>&copy; 2026 La Plata High School Athletic Hall of Fame • 6035 Radio Station Rd, La Plata, MD 20646</p>
-                <p class="font-serif text-lphsCarolina font-semibold tracking-wider">ONCE A WARRIOR, ALWAYS A WARRIOR</p>
-            </div>
-        </div>
-    </footer>
+      document.getElementById("copyShareText").textContent = "Copy Direct Plaque Link";
+      document.getElementById("plaqueModal").classList.remove("hidden");
+    }
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 1: OFFICIAL INDUCTEE PLAQUE MODAL                               -->
-    <!-- ===================================================================== -->
-    <div id="plaque-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-lphsNavyDark/85 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border-4 border-lphsCarolina overflow-hidden my-auto transform transition-all">
-            
-            <!-- Plaque Top Banner -->
-            <div class="bg-gradient-to-r from-lphsNavyDark via-lphsNavy to-lphsNavyLight px-6 py-6 sm:px-8 sm:py-7 text-white relative border-b-2 border-lphsCarolina">
-                <button onclick="closePlaqueModal()" class="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors" aria-label="Close Plaque">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
+    function closePlaqueModal() {
+      document.getElementById("plaqueModal").classList.add("hidden");
+      history.replaceState(null, "", window.location.pathname);
+    }
 
-                <div class="flex flex-wrap items-center gap-2 mb-2">
-                    <span id="modal-class-badge" class="text-[11px] font-extrabold uppercase tracking-widest bg-lphsCarolina text-lphsNavyDark px-3 py-0.5 rounded-full">Class of 2026</span>
-                    <span id="modal-category-badge" class="text-[11px] font-bold uppercase tracking-wider bg-white/15 text-white border border-lphsCarolina/50 px-3 py-0.5 rounded-full">Athlete</span>
-                    <span id="modal-era-badge" class="text-[11px] font-medium text-lphsCarolinaLight px-2 py-0.5">Modern Era</span>
-                </div>
+    function copyPlaqueLink() {
+      const shareUrl = `${window.location.origin}${window.location.pathname}#plaque-${currentPlaqueId}`;
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        document.getElementById("copyShareText").textContent = "Link Copied!";
+        setTimeout(() => {
+          document.getElementById("copyShareText").textContent = "Copy Direct Plaque Link";
+        }, 2500);
+      });
+    }
 
-                <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl font-extrabold text-white tracking-wide">Inductee Name</h2>
-                <p id="modal-subtitle" class="text-lphsCarolina font-semibold text-sm sm:text-base mt-1">Class of 1990 • Track & Field</p>
-            </div>
+    // Nomination & By-Laws Modals
+    function openNominationModal() {
+      document.getElementById("nominationModal").classList.remove("hidden");
+    }
+    function closeNominationModal() {
+      document.getElementById("nominationModal").classList.add("hidden");
+    }
+    function submitNominationEmail(e) {
+      e.preventDefault();
+      const name = document.getElementById("nomName").value;
+      const cat = document.getElementById("nomCategory").value;
+      const yr = document.getElementById("nomYear").value;
+      const sum = document.getElementById("nomSummary").value;
+      const sub = document.getElementById("nomSubmitter").value;
 
-            <!-- Plaque Body -->
-            <div class="p-6 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto">
-                
-                <!-- Headline Banner -->
-                <div class="bg-slate-100 border-l-4 border-lphsNavy p-4 rounded-r-xl">
-                    <p id="modal-headline" class="font-serif font-bold text-lphsNavy text-sm sm:text-base"></p>
-                </div>
+      const subject = encodeURIComponent(`LPHS Hall of Fame Nomination: ${name}`);
+      const body = encodeURIComponent(
+        `NOMINEE: ${name}\nCATEGORY: ${cat}\nGRADUATION YEAR / TENURE: ${yr}\n\nACHIEVEMENTS & HONORS:\n${sum}\n\nSUBMITTED BY:\n${sub}`
+      );
+      window.location.href = `mailto:kdbarry@ccboe.com?subject=${subject}&body=${body}`;
+      closeNominationModal();
+    }
 
-                <!-- Career Achievements Bullets -->
-                <div>
-                    <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-3">Career Highlights & Records</h3>
-                    <ul id="modal-bullets" class="space-y-2.5 text-sm sm:text-base text-slate-800">
-                        <!-- Populated via JS -->
-                    </ul>
-                </div>
+    function openBylawsModal() {
+      document.getElementById("bylawsModal").classList.remove("hidden");
+    }
+    function closeBylawsModal() {
+      document.getElementById("bylawsModal").classList.add("hidden");
+    }
 
-                <!-- Ceremony Narrative Biography -->
-                <div class="pt-4 border-t border-slate-200">
-                    <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-2">Official Hall of Fame Citation</h3>
-                    <p id="modal-bio" class="text-sm sm:text-base text-slate-600 leading-relaxed"></p>
-                </div>
-
-                <!-- Ceremony Video / Media Box -->
-                <div class="bg-lphsNavy/5 border border-lphsNavy/15 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-lphsNavy text-lphsCarolina flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="text-sm font-bold text-lphsNavy">2026 Induction Ceremony Archive</p>
-                            <p id="modal-presenter" class="text-xs text-slate-500">Presented September 25, 2026 at La Plata High School</p>
-                        </div>
-                    </div>
-                    <button onclick="copyPlaqueLink()" id="copy-link-btn" class="bg-lphsNavy hover:bg-lphsNavyLight text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors shrink-0">
-                        Copy Share Link
-                    </button>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 2: SUBMIT A NOMINATION MODAL                                    -->
-    <!-- ===================================================================== -->
-    <div id="nomination-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-lphsNavyDark/85 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true">
-        <div class="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border-2 border-lphsCarolina overflow-hidden my-auto">
-            <div class="bg-lphsNavy px-6 py-5 text-white flex justify-between items-center">
-                <div>
-                    <h3 class="font-serif text-xl font-bold">Nominate a Warrior</h3>
-                    <p class="text-xs text-lphsCarolina mt-0.5">La Plata High School Athletic Hall of Fame</p>
-                </div>
-                <button onclick="closeNominationModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white" aria-label="Close Nomination Form">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <form id="nomination-form" onsubmit="handleNominationSubmit(event)" class="p-6 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nominee Full Name *</label>
-                        <input type="text" id="nom-name" required placeholder="e.g., Jane Doe" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-lphsNavy focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Grad Year / Coaching Tenure *</label>
-                        <input type="text" id="nom-year" required placeholder="e.g., Class of 2012" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-lphsNavy focus:outline-none">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Category *</label>
-                        <select id="nom-cat" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-lphsNavy focus:outline-none">
-                            <option value="Athlete">Individual Athlete (5+ yrs post-grad)</option>
-                            <option value="Coach">Coach (2+ yrs retired from sport)</option>
-                            <option value="Championship Team">Championship Team (5+ yrs post-grad)</option>
-                            <option value="Alumni / Supporter">Alumni / Contributor</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Sport(s) *</label>
-                        <input type="text" id="nom-sport" required placeholder="e.g., Field Hockey, Basketball" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-lphsNavy focus:outline-none">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Key Achievements & Honors *</label>
-                    <textarea id="nom-achievements" rows="3" required placeholder="List State/Regional/SMAC titles, All-Met/All-State honors, school records, or collegiate/pro accomplishments..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-lphsNavy focus:outline-none"></textarea>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Your Name & Email *</label>
-                    <input type="text" id="nom-submitter" required placeholder="Your Name (email@example.com)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-lphsNavy focus:outline-none">
-                </div>
-
-                <div id="nom-feedback" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs p-3 rounded-xl"></div>
-
-                <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
-                    <button type="button" onclick="closeNominationModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Cancel</button>
-                    <button type="submit" class="bg-lphsNavy hover:bg-lphsNavyLight text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-xl shadow">
-                        Prepare Official Email Submission
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 3: HALL OF FAME BY-LAWS MODAL                                   -->
-    <!-- ===================================================================== -->
-    <div id="bylaws-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-lphsNavyDark/85 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true">
-        <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border-2 border-lphsNavy overflow-hidden my-auto">
-            <div class="bg-lphsNavy px-6 py-5 text-white flex justify-between items-center">
-                <div>
-                    <h3 class="font-serif text-xl font-bold">LPHS Athletic Hall of Fame By-Laws</h3>
-                    <p class="text-xs text-lphsCarolina mt-0.5">Summary of Governance & Selection Criteria</p>
-                </div>
-                <button onclick="closeBylawsModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white" aria-label="Close By-Laws">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <div class="p-6 space-y-4 text-sm text-slate-700 max-h-[70vh] overflow-y-auto leading-relaxed">
-                <p><strong class="text-lphsNavy">Article I — Mission:</strong> The La Plata High School Athletic Hall of Fame exists to recognize and honor student-athletes, coaches, teams, and contributors who have brought distinction, pride, and lasting excellence to La Plata High School athletics.</p>
-                <p><strong class="text-lphsNavy">Article II — Categories & Waiting Periods:</strong><br>
-                • <em>Student-Athletes & Teams:</em> Must have graduated from LPHS at least five (5) years prior to nomination.<br>
-                • <em>Coaches:</em> Must have retired from coaching the nominated sport at LPHS for at least two (2) years.<br>
-                • <em>Alumni & Contributors:</em> Recognized for extraordinary service to Warrior athletics or distinguished post-secondary athletic leadership.</p>
-                <p><strong class="text-lphsNavy">Article III — Historical Balance:</strong> The Executive Committee maintains balanced representation between the Historic Era (Pre-1979) and the Modern Era (Post-1979).</p>
-                <p><strong class="text-lphsNavy">Article IV — Character & Integrity:</strong> All nominees must exemplify high standards of sportsmanship, citizenship, and integrity both during their time at LPHS and in their subsequent careers.</p>
-                <div class="bg-slate-100 p-4 rounded-xl text-xs text-slate-600">
-                    For a complete copy of the governing charter or to submit supporting archival documents, contact Committee Chair Kevin Barry at <a href="mailto:kdbarry@ccboe.com" class="text-lphsNavy font-bold underline">kdbarry@ccboe.com</a>.
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- DATA & INTERACTIVE APPLICATION LOGIC                                  -->
-    <!-- ===================================================================== -->
-    <script>
-        /**
-         * SCALABLE DATABASE: INDUCTEES
-         * To add Class of 2027+ inductees, simply append a new object to this array
-         * and add the new class year option to the #class-filter <select> dropdown.
-         */
-        const INDUCTEES = [
-            {
-                id: "1977-girls-basketball",
-                name: "1977 Girls Basketball Team",
-                subtitle: "1977 MPSSAA State Champions • 21–1 Record",
-                classYear: "Class of 2026",
-                category: "Championship Teams",
-                era: "Historic Era (Pre-1979)",
-                sports: ["Girls Basketball"],
-                headline: "First MPSSAA State Championship Team in La Plata High School History",
-                presenter: "Presented by Sheila Makle & 1977 Team Members",
-                bullets: [
-                    "1st MPSSAA State Championship Team in La Plata High School history",
-                    "Capped a historic, dominant campaign with an extraordinary 21–1 record",
-                    "SMAC & District Champions, sweeping through regional play to claim the state crown",
-                    "Pioneered women's athletics at LPHS and set the gold standard for Warrior team sports"
-                ],
-                bio: "The 1977 Girls Basketball Team stands forever as the very first MPSSAA State Champions in La Plata High School history. Finishing their historic season with an extraordinary 21–1 record, this trailblazing squad dominated the Southern Maryland Athletic Conference, swept through regional competition, and brought home the state trophy—proving what was possible for women's athletics in Charles County and inspiring generations of Warriors."
-            },
-            {
-                id: "don-money",
-                name: "Don Money",
-                subtitle: "Class of 1965 • Baseball",
-                classYear: "Class of 2026",
-                category: "Athletes",
-                era: "Historic Era (Pre-1979)",
-                sports: ["Baseball"],
-                headline: "4-Time MLB All-Star & 16-Year Major League Veteran",
-                presenter: "Presented by Committee Chair Kevin Barry",
-                bullets: [
-                    "Known locally as 'General' and 'the La Plata Babe Ruth'—a cool-headed, bashful standout",
-                    "Senior season at LPHS: .512 batting average, led team in hits, triples, and home runs, plus 4 wins and 62 strikeouts on the mound",
-                    "Forged a stellar 16-year Major League Baseball career with the Philadelphia Phillies and Milwaukee Brewers",
-                    "4-Time MLB All-Star; set MLB record with 86 consecutive errorless games at third base",
-                    "Hit the first home run in Veterans Stadium history; inducted into the Milwaukee Brewers Wall of Honor"
-                ],
-                bio: "Long before he became a household name across Major League Baseball, Don Money was known in La Plata as 'General' and 'the La Plata Babe Ruth.' Following a dominant senior season in 1965 where he hit .512 and starred both at the plate and on the mound, Don embarked on a 16-year Big League career. A four-time MLB All-Star and defensive record-holder at third base, his enduring legacy is enshrined on the Milwaukee Brewers Wall of Honor and back home at La Plata High School."
-            },
-            {
-                id: "matt-dyson",
-                name: "Matt Dyson",
-                subtitle: "Class of 1990 • Football, Basketball, Soccer, Track & Field",
-                classYear: "Class of 2026",
-                category: "Athletes",
-                era: "Modern Era (Post-1979)",
-                sports: ["Football", "Track & Field", "Basketball", "Soccer"],
-                headline: "1990 State Discus Champion, All-Big Ten Linebacker & NFL Draft Pick",
-                presenter: "Presented by Committee Chair Kevin Barry",
-                bullets: [
-                    "4-Sport LPHS Varsity Athlete (Football, Basketball, Soccer, Track & Field)",
-                    "1990 MPSSAA State Champion in the Discus",
-                    "First-Team All-Big Ten Linebacker at the University of Michigan",
-                    "Named Defensive MVP of the 1994 Holiday Bowl for the Wolverines",
-                    "Selected in the 1995 NFL Draft by the Oakland Raiders"
-                ],
-                bio: "A premier four-sport athlete at La Plata High School, Matt Dyson combined rare size, agility, and competitive drive across Football, Basketball, Soccer, and Track & Field—capturing the 1990 MPSSAA State Championship in the discus. He carried that dominance to the University of Michigan, earning First-Team All-Big Ten honors and 1994 Holiday Bowl Defensive MVP accolades before being drafted into the NFL by the Oakland Raiders in 1995."
-            },
-            {
-                id: "tom-ross",
-                name: "Tom Ross",
-                subtitle: "Class of 1990 • Cross Country & Track & Field",
-                classYear: "Class of 2026",
-                category: "Athletes",
-                era: "Modern Era (Post-1979)",
-                sports: ["Cross Country", "Track & Field"],
-                headline: "3-Time Individual Class 4A State Champion",
-                presenter: "Presented by Committee Chair Kevin Barry",
-                bullets: [
-                    "3-Time Individual Class 4A State Champion (1989 Cross Country, 1990 Indoor 1600m, 1990 Outdoor 1600m)",
-                    "3-Time Regional and SMAC Individual Champion under Coach Richard E. Williams",
-                    "Multi-time Washington Post All-Met distance runner",
-                    "Competed at the NCAA Division I level for Penn State University",
-                    "Currently serves as Chief Financial Officer for Brooks Running"
-                ],
-                bio: "Under the mentorship of Coach Richard E. Williams, Tom Ross established himself as one of Maryland's premier distance runners, sweeping three consecutive Class 4A Individual State Championships across the 1989 Cross Country, 1990 Indoor 1600m, and 1990 Outdoor 1600m meets. He went on to run NCAA Division I track and cross country at Penn State University and continues his lifelong connection to the sport as CFO of Brooks Running."
-            },
-            {
-                id: "titus-green",
-                name: "Titus Green",
-                subtitle: "Class of 2001 • Football & Track & Field",
-                classYear: "Class of 2026",
-                category: "Athletes",
-                era: "Modern Era (Post-1979)",
-                sports: ["Football", "Track & Field"],
-                headline: "2x MPSSAA Track State Champion & All-State Two-Way Football Star",
-                presenter: "Presented by Father Joseph Green, Sirius Green & Luna Green",
-                bullets: [
-                    "2-Time MPSSAA State Champion in Track & Field (2001 200m Dash & Long Jump)",
-                    "Set the LPHS Long Jump school record at 23 ft 0.75 in—a mark that stood for over two decades",
-                    "All-State, All-SMAC, and All-County Football standout with over 4,000 all-purpose yards and 400 career tackles (including a 32-tackle game)",
-                    "Played NCAA Division I football at Virginia Military Institute (VMI)",
-                    "Returned home to coach and mentor youth and LPHS football athletes"
-                ],
-                bio: "Titus Green delivered explosive athleticism across both the gridiron and the track. As a senior in 2001, he captured MPSSAA State Championships in both the 200-meter dash and the long jump—setting a school record of 23 feet, 0.75 inches—while amassing over 4,000 all-purpose yards and 400 tackles in football. After playing Division I football at VMI, Titus returned to serve his community as a dedicated coach and mentor."
-            },
-            {
-                id: "eric-jobe",
-                name: "Eric Jobe",
-                subtitle: "Class of 2006 • Wrestling & Football",
-                classYear: "Class of 2026",
-                category: "Athletes",
-                era: "Modern Era (Post-1979)",
-                sports: ["Wrestling", "Football"],
-                headline: "First Individual Wrestling State Champion in LPHS History & WVU Starter",
-                presenter: "Presented by Jon Pankhurst",
-                bullets: [
-                    "2006 MPSSAA Heavyweight Wrestling State Champion—the first individual wrestling state champion in La Plata High School history",
-                    "Regional Champion and 2-Time MPSSAA State Medalist on the mat",
-                    "Multiple-time All-SMAC & All-County Football selection as a dominant two-way lineman",
-                    "Went on to become a 3-year starting offensive lineman at West Virginia University"
-                ],
-                bio: "Eric Jobe exemplified pure multi-sport toughness and grit. A dominant two-way force on the football field earning All-SMAC and All-County honors, Eric etched his name into school history in 2006 by becoming La Plata's very first individual MPSSAA Wrestling State Champion (Heavyweight). He carried that relentless work ethic to the Big East, becoming a three-year starting offensive lineman for West Virginia University."
-            },
-            {
-                id: "lillian-reese",
-                name: "Lillian Reese",
-                subtitle: "Class of 2016 • Track & Field",
-                classYear: "Class of 2026",
-                category: "Athletes",
-                era: "Modern Era (Post-1979)",
-                sports: ["Track & Field"],
-                headline: "4-Time MPSSAA Individual State Champion & 18-Time Championship Titlist",
-                presenter: "Presented by Committee Chair Kevin Barry",
-                bullets: [
-                    "4-Time MPSSAA Individual State Champion across Triple Jump, High Jump, and Long Jump",
-                    "Amassed 18 individual championship titles and 16 championship runner-up finishes during her Warrior career",
-                    "Placed 9th nationally in the Pentathlon at New Balance Indoor Nationals",
-                    "Named La Plata High School Female Student-Athlete of the Year"
-                ],
-                bio: "One of the most decorated field athletes in Southern Maryland history, Lillian Reese dominated jumping events throughout her career at La Plata High School. Capturing four MPSSAA Individual State Championships across the triple jump, high jump, and long jump alongside 18 career championship titles, she earned national recognition with a 9th-place finish in the Pentathlon at New Balance Indoor Nationals."
-            },
-            {
-                id: "don-cooke",
-                name: "Don Cooke",
-                subtitle: "1974–2000 • Baseball Coach, Athletic Director & Principal",
-                classYear: "Class of 2026",
-                category: "Coaches",
-                era: "Historic Era (Pre-1979)",
-                sports: ["Baseball", "Athletic Administration"],
-                headline: "26 Years at LPHS, 4x SMAC Coach of the Year & MPSSAA President",
-                presenter: "Presented by Committee Chair Kevin Barry",
-                bullets: [
-                    "Head Baseball Coach (1974–1980) and 4-Time SMAC Coach of the Year",
-                    "Served 26 years at La Plata High School as Head Coach, Athletic Director, and Principal",
-                    "Served as Charles County Supervisor of Athletics and President of the MPSSAA",
-                    "Championed the creation of Maryland's statewide 'Minds in Motion' scholar-athlete award",
-                    "Inducted into the Maryland State Athletic Directors Association Hall of Fame (1996)"
-                ],
-                bio: "For 26 years, Don Cooke shaped the culture and competitive standard of La Plata High School—serving sequentially as a 4-time SMAC Coach of the Year in baseball, Athletic Director, and Principal. His leadership extended across the entire state as Charles County Supervisor of Athletics and MPSSAA President, where he helped establish the 'Minds in Motion' program honoring academic and athletic excellence."
-            },
-            {
-                id: "todd-sharp",
-                name: "Todd Sharp",
-                subtitle: "2000–2011 • Head Wrestling Coach",
-                classYear: "Class of 2026",
-                category: "Coaches",
-                era: "Modern Era (Post-1979)",
-                sports: ["Wrestling"],
-                headline: "185–20 Career Dual Record, 6 State Team Titles & 7 Individual State Champs",
-                presenter: "Presented by Cameron Butler",
-                bullets: [
-                    "Compiled a staggering 185–20 career dual-meet record (with roughly a quarter of losses coming against elite Pennsylvania opponents)",
-                    "Led La Plata to 6 Maryland State Team Championships (3 Dual Meet Tournament Titles & 3 State Tournament Titles)",
-                    "Captured 9 SMAC Championships and 8 South Regional Tournament Titles",
-                    "Coached La Plata's first 7 individual State Champion wrestlers (zero existed prior to his tenure)"
-                ],
-                bio: "Coach Todd Sharp transformed La Plata Wrestling into a statewide powerhouse. Over his tenure, the Warriors compiled an extraordinary 185–20 dual-meet record, capturing 9 SMAC titles, 8 South Regional crowns, and 6 Maryland State Team Championships. Prior to his arrival, LPHS had never produced an individual wrestling state champion; by the end of his reign, he had coached 7 individual state champions."
-            },
-            {
-                id: "richard-williams",
-                name: "Richard E. Williams",
-                subtitle: "1978–2016 • Cross Country & Track & Field Coach",
-                classYear: "Class of 2026",
-                category: "Coaches",
-                era: "Modern Era (Post-1979)",
-                sports: ["Cross Country", "Indoor Track", "Outdoor Track"],
-                headline: "38 Years of Leadership, 31 SMAC Titles, 16 Regional Titles & 4 State Team Titles",
-                presenter: "Presented by Zakiya Schott",
-                bullets: [
-                    "Dedicated 38 years (1978–2016) leading Warrior Cross Country, Indoor Track, and Outdoor Track & Field",
-                    "Won 4 State Team Championships and 1 State Team Runner-Up finish",
-                    "Captured 16 Regional Team Titles (15 Runner-Up) and 31 SMAC Team Championships (17 Runner-Up)",
-                    "Coached 20 Individual State Champions, 17 Washington Post All-Met selections, and hundreds of State Qualifiers",
-                    "Named SMAC Coach of the Year 17 times"
-                ],
-                bio: "For nearly four decades from 1978 to 2016, Coach Richard E. Williams was the heartbeat of La Plata distance running and track & field. Leading the Warriors to 31 SMAC Team Championships, 16 Regional Titles, and 4 State Team Championships, he mentored 20 individual state champions and 17 All-Met athletes while building lifelong relationships rooted in character, discipline, and Warrior pride."
-            }
-        ];
-
-        // Application Filter State
-        let currentCategory = "All";
-        let currentEra = "All";
-        let activeInducteeId = null;
-
-        // Progressive fallback for Crest PNG on GitHub Pages (supports both URL-encoded and raw filenames, then inline SVG)
-        function handleCrestError(imgEl, fallbackSvgId) {
-            if (!imgEl.dataset.triedFallback) {
-                imgEl.dataset.triedFallback = "1";
-                imgEl.src = "La Plata HS Hall of Fame_2.png";
-            } else {
-                imgEl.classList.add("hidden");
-                const svgEl = document.getElementById(fallbackSvgId);
-                if (svgEl) {
-                    svgEl.classList.remove("hidden");
-                }
-            }
-        }
-
-        // Initialize Page
-        document.addEventListener("DOMContentLoaded", () => {
-// ... existing code ... -->
+    // Check URL hash on load for direct plaque links
+    window.addEventListener("DOMContentLoaded", () => {
+      renderInductees();
+      if (window.location.hash.startsWith("#plaque-")) {
+        const targetId = window.location.hash.replace("#plaque-", "");
+        openPlaqueModal(targetId);
+      }
+    });
+  </script>
+</body>
+</html>
