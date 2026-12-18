@@ -63,7 +63,7 @@
           <img
             src="images/LPHOF.png"
             alt="La Plata High School Athletic Hall of Fame Crest"
-            class="w-full h-full object-contain scale-105"
+            class="w-full h-full object-contain scale-[1.75]"
             onerror="handleCrestError(this)"
           />
           <svg class="hidden w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -124,7 +124,7 @@
           <img
             src="images/LPHOF.png"
             alt="La Plata High School Athletic Hall of Fame Official Crest"
-            class="w-full h-full object-contain scale-105"
+            class="w-full h-full object-contain scale-[1.75]"
             onerror="handleCrestError(this)"
           />
           <svg class="hidden w-full h-full" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -650,7 +650,7 @@
       if (!imgEl.dataset.triedCrest) {
         imgEl.dataset.triedCrest = "true";
         imgEl.src = CREST_PRIMARY;
-        imgEl.className = "w-full h-full object-contain p-2 bg-white";
+        imgEl.className = "w-full h-full object-contain scale-[1.75] bg-white";
       }
     }
 
