@@ -400,8 +400,8 @@
       <div class="p-6 sm:p-8 space-y-6">
         <div class="flex flex-col sm:flex-row gap-6 items-start">
           <!-- Inductee Photo / Crest Frame -->
-          <div id="modalPhotoContainer" class="w-full sm:w-44 h-48 rounded-2xl bg-white border-2 border-lphsCarolina flex items-center justify-center overflow-hidden shrink-0 p-3">
-            <img id="modalPhoto" src="" alt="" class="w-full h-full object-contain" />
+          <div id="modalPhotoContainer" class="w-full sm:w-48 h-52 rounded-2xl bg-lphsNavyDark border-2 border-lphsCarolina flex items-center justify-center overflow-hidden shrink-0">
+            <img id="modalPhoto" src="" alt="" class="w-full h-full object-cover object-top" onerror="handleInducteePhotoError(this)" />
           </div>
 
           <div class="space-y-2">
@@ -531,6 +531,15 @@
       }
     }
 
+    function handleInducteePhotoError(imgEl) {
+      if (!imgEl.dataset.triedCrest) {
+        imgEl.dataset.triedCrest = "true";
+        imgEl.src = CREST_PRIMARY;
+        imgEl.classList.remove("object-cover", "object-top");
+        imgEl.classList.add("object-contain", "p-4", "bg-white");
+      }
+    }
+
     // Scalable Inductee Database (Add Class of 2027 entries directly here)
     const INDUCTEES = [
       {
@@ -541,7 +550,7 @@
         category: "Team",
         era: "Historic",
         sports: ["Basketball"],
-        photo: CREST_PRIMARY,
+        photo: "images/bball.png",
         summary: "Captured the first MPSSAA State Championship in La Plata High School history with a dominant 21–1 season.",
         bio: "The 1977 Girls Basketball Team stands forever as the very first MPSSAA State Champions in La Plata High School history. Finishing their historic campaign with an extraordinary 21–1 record, this trailblazing squad swept SMAC and district competition and set the standard for team athletic excellence at LPHS.",
         bullets: [
@@ -559,7 +568,7 @@
         category: "Athlete",
         era: "Historic",
         sports: ["Baseball"],
-        photo: CREST_PRIMARY,
+        photo: "images/money.png",
         summary: "4-time MLB All-Star, 16-year Big League veteran, and LPHS .512 senior batting star.",
         bio: "A 1965 La Plata graduate, Don Money put Warrior baseball on the national map. After hitting .512 and striking out 62 batters his senior year at LPHS, he went on to a 16-year Major League Baseball career with the Philadelphia Phillies and Milwaukee Brewers, earning four All-Star selections and setting an MLB record with 86 consecutive errorless games at third base.",
         bullets: [
@@ -577,7 +586,7 @@
         category: "Athlete",
         era: "Modern",
         sports: ["Football", "Basketball", "Soccer", "Track & Field"],
-        photo: CREST_PRIMARY,
+        photo: "images/dyson.png",
         summary: "4-sport Warrior star, 1990 Discus State Champion, All-Big Ten Linebacker at Michigan, and NFL draft pick.",
         bio: "One of the most versatile athletes in Charles County history, Matt Dyson starred in four sports at La Plata High School and won the 1990 MPSSAA State Championship in the discus. He continued his career at the University of Michigan, earning First-Team All-Big Ten honors and 1994 Holiday Bowl Defensive MVP before being drafted by the Oakland Raiders in 1995.",
         bullets: [
@@ -595,7 +604,7 @@
         category: "Athlete",
         era: "Modern",
         sports: ["Cross Country", "Track & Field"],
-        photo: CREST_PRIMARY,
+        photo: "images/ross.png",
         summary: "3-time Class 4A State Champion distance runner, Penn State NCAA D1 athlete, and Brooks Running CFO.",
         bio: "Competing under Coach Richard Williams, Tom Ross dominated Maryland distance running—capturing three individual Class 4A State Championships across Cross Country, Indoor 1600m, and Outdoor 1600m. He ran Division I track and cross country at Penn State University and went on to serve as Chief Financial Officer for Brooks Running.",
         bullets: [
@@ -613,7 +622,7 @@
         category: "Athlete",
         era: "Modern",
         sports: ["Football", "Track & Field"],
-        photo: CREST_PRIMARY,
+        photo: "images/green.png",
         summary: "2x MPSSAA Track State Champion (200m & Long Jump school record 23' 0.75\") and All-SMAC Running Back.",
         bio: "A 2001 graduate, Titus Green delivered explosive two-sport dominance—earning All-SMAC and All-County honors on the football field while capturing MPSSAA State Championships in both the 200-meter dash and the Long Jump, where his winning leap of 23 ft 0 3/4 in set a school record that stood for over two decades.",
         bullets: [
@@ -631,7 +640,7 @@
         category: "Athlete",
         era: "Modern",
         sports: ["Wrestling", "Football"],
-        photo: CREST_PRIMARY,
+        photo: "images/jobe.png",
         summary: "MPSSAA State Champion wrestler, 2x State Medalist, and All-SMAC two-way football standout.",
         bio: "Eric Jobe set a benchmark for physical toughness and multi-sport leadership at La Plata. A dominant two-way All-SMAC and All-County football player, Eric also made history on the mat—winning Regional titles, earning two state medals, and capturing an MPSSAA State Championship in 2006 before playing offensive line at West Virginia University.",
         bullets: [
@@ -649,7 +658,7 @@
         category: "Athlete",
         era: "Modern",
         sports: ["Track & Field"],
-        photo: CREST_PRIMARY,
+        photo: "images/reese.png",
         summary: "4-time MPSSAA Individual State Champion across Triple, High, and Long Jump; 18 career titles.",
         bio: "Lillian Reese redefined horizontal and vertical jumping excellence at La Plata High School. She captured four MPSSAA Individual State Championships across the Triple Jump, High Jump, and Long Jump, amassed 18 individual regional and conference titles, and placed 9th nationally in the Pentathlon at New Balance Indoor Nationals.",
         bullets: [
@@ -667,7 +676,7 @@
         category: "Coach",
         era: "Historic",
         sports: ["Baseball", "Administration"],
-        photo: CREST_PRIMARY,
+        photo: "images/cook.png",
         summary: "4x SMAC Baseball Coach of the Year, 26 years at LPHS, MPSSAA President, and MSADA Hall of Famer.",
         bio: "Don Cooke dedicated 26 years to La Plata High School as Head Baseball Coach (1974–1980), Athletic Director, and Principal. Named SMAC Coach of the Year four times, he later served as Charles County Supervisor of Athletics and MPSSAA President—championing the statewide 'Minds in Motion' scholar-athlete award.",
         bullets: [
@@ -685,7 +694,7 @@
         category: "Coach",
         era: "Modern",
         sports: ["Wrestling"],
-        photo: CREST_PRIMARY,
+        photo: "images/sharp.png",
         summary: "185–20 dual record, 6 Maryland State Team Championships, 9 SMAC titles, and 7 individual State Champs.",
         bio: "From 2000 to 2011, Coach Todd Sharp built La Plata Wrestling into a statewide powerhouse. Posting an extraordinary 185–20 dual-meet record, his teams captured six Maryland State Team Championships (3 Dual Meet, 3 State Tournament), eight South Regional titles, and nine SMAC crowns while producing LPHS's first seven individual state champions.",
         bullets: [
@@ -703,7 +712,7 @@
         category: "Coach",
         era: "Modern",
         sports: ["Cross Country", "Track & Field"],
-        photo: CREST_PRIMARY,
+        photo: "images/williams.png",
         summary: "4 State Team Titles, 16 Regional Titles, 31 SMAC Championships, and 20 Individual State Champions.",
         bio: "Across nearly four decades (1978–2016) leading La Plata Cross Country, Indoor Track, and Outdoor Track, Coach Richard E. Williams established an unmatched dynasty of mentorship and distance/field excellence—capturing 31 SMAC team titles, 16 Regional crowns, and 4 State Team Championships while developing 20 individual state champions.",
         bullets: [
@@ -757,18 +766,18 @@
             class="card-hover bg-lphsNavy border border-lphsCarolina/40 rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group"
           >
             <div>
-              <!-- Card Top Photo / Crest Frame -->
-              <div class="h-48 bg-white p-4 border-b border-lphsCarolina/40 flex items-center justify-center relative overflow-hidden">
+              <!-- Card Top Photo Frame -->
+              <div class="h-56 bg-lphsNavyDark border-b border-lphsCarolina/40 flex items-center justify-center relative overflow-hidden">
                 <img
                   src="${person.photo}"
                   alt="${person.name}"
-                  class="w-full h-full object-contain group-hover:scale-105 transition duration-300"
-                  onerror="handleCrestError(this)"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+                  onerror="handleInducteePhotoError(this)"
                 />
-                <span class="absolute top-3 left-3 bg-lphsNavy text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border border-lphsCarolina">
+                <span class="absolute top-3 left-3 bg-lphsNavy/90 backdrop-blur-xs text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border border-lphsCarolina shadow">
                   ${person.category}
                 </span>
-                <span class="absolute top-3 right-3 bg-lphsCarolina text-lphsNavy text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                <span class="absolute top-3 right-3 bg-lphsCarolina text-lphsNavy text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
                   Class of ${person.classYear}
                 </span>
               </div>
@@ -857,6 +866,8 @@
       document.getElementById("modalBio").textContent = person.bio;
 
       const photoEl = document.getElementById("modalPhoto");
+      delete photoEl.dataset.triedCrest;
+      photoEl.className = "w-full h-full object-cover object-top";
       photoEl.src = person.photo;
       photoEl.alt = person.name;
 
