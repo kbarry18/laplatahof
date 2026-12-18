@@ -32,21 +32,23 @@
         }
     </script>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-lphsCarolina selection:text-lphsNavy">
+<body class="w-full min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 font-sans antialiased selection:bg-lphsCarolina selection:text-lphsNavy">
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-lphsNavy/95 backdrop-blur-md border-b border-lphsCarolina/20 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Top Navigation Bar (Full-Bleed Edge-to-Edge) -->
+    <header class="sticky top-0 z-40 w-full bg-lphsNavy/95 backdrop-blur-md border-b border-lphsCarolina/25 shadow-lg">
+        <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
             <div class="flex justify-between items-center h-20">
                 <!-- Brand Logo & Title -->
                 <a href="#" class="flex items-center space-x-3.5 group focus:outline-none">
-                    <!-- Official Crest Thumbnail Frame (Inline SVG for instant, crisp rendering) -->
+                    <!-- Official Crest Thumbnail Frame (Loads GitHub PNG with automatic fallback) -->
                     <div class="w-12 h-12 rounded-xl bg-white p-1 shadow-md border-2 border-lphsCarolina flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-300 group-hover:scale-105">
-                        <svg viewBox="0 0 400 330" class="w-full h-full" aria-label="La Plata High School Athletic Hall of Fame Crest">
-                            <defs>
-                                <path id="nav-top-arc" d="M 75,68 Q 200,25 325,68" />
-                                <path id="nav-bot-arc" d="M 55,272 Q 200,305 345,272" />
-                            </defs>
+                        <img 
+                            src="La%20Plata%20HS%20Hall%20of%20Fame_2.png" 
+                            alt="La Plata High School Athletic Hall of Fame Crest" 
+                            class="w-full h-full object-contain"
+                            onerror="handleCrestError(this, 'nav-crest-fallback')"
+                        >
+                        <svg id="nav-crest-fallback" viewBox="0 0 400 330" class="hidden w-full h-full" aria-label="La Plata High School Athletic Hall of Fame Crest">
                             <!-- Shield Base -->
                             <path d="M 92,62 L 200,38 L 308,62 L 308,162 C 308,235 200,282 200,282 C 200,282 92,235 92,162 Z" fill="#11234B" stroke="#99BADD" stroke-width="5"/>
                             <path d="M 103,70 L 200,48 L 297,70 L 297,160 C 297,225 200,268 200,268 C 200,268 103,225 103,160 Z" fill="#FFFFFF" stroke="#99BADD" stroke-width="3"/>
@@ -56,17 +58,6 @@
                                 <line x1="158" y1="62" x2="242" y2="112"/>
                                 <line x1="242" y1="62" x2="158" y2="112" stroke="#99BADD" stroke-width="6"/>
                                 <line x1="242" y1="62" x2="158" y2="112"/>
-                            </g>
-                            <!-- Laurel Branches -->
-                            <g fill="#99BADD">
-                                <ellipse cx="132" cy="135" rx="6" ry="13" transform="rotate(-35 132 135)"/>
-                                <ellipse cx="126" cy="158" rx="6" ry="13" transform="rotate(-20 126 158)"/>
-                                <ellipse cx="129" cy="182" rx="6" ry="13" transform="rotate(5 129 182)"/>
-                                <ellipse cx="142" cy="204" rx="6" ry="13" transform="rotate(28 142 204)"/>
-                                <ellipse cx="268" cy="135" rx="6" ry="13" transform="rotate(35 268 135)"/>
-                                <ellipse cx="274" cy="158" rx="6" ry="13" transform="rotate(20 274 158)"/>
-                                <ellipse cx="271" cy="182" rx="6" ry="13" transform="rotate(-5 271 182)"/>
-                                <ellipse cx="258" cy="204" rx="6" ry="13" transform="rotate(-28 258 204)"/>
                             </g>
                             <!-- Interlocking LP Monogram -->
                             <text x="184" y="182" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="78" fill="#11234B" stroke="#99BADD" stroke-width="3">L</text>
@@ -90,7 +81,7 @@
                     <a href="#trophy-case" class="text-sm font-medium text-white hover:text-lphsCarolina transition-colors">Trophy Case</a>
                     <a href="#nominations" class="text-sm font-medium text-white hover:text-lphsCarolina transition-colors">Eligibility & Timeline</a>
                     <a href="#committee" class="text-sm font-medium text-white hover:text-lphsCarolina transition-colors">Committee</a>
-                    <button onclick="openNominationModal()" class="bg-lphsCarolina hover:bg-white text-lphsNavy font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg shadow transition-all transform hover:-translate-y-0.5">
+                    <button onclick="openNominationModal()" class="bg-lphsCarolina hover:bg-white text-lphsNavy font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-lg shadow transition-all transform hover:-translate-y-0.5">
                         Nominate a Warrior
                     </button>
                 </nav>
@@ -117,24 +108,30 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative bg-gradient-to-b from-lphsNavyDark via-lphsNavy to-lphsNavyLight text-white overflow-hidden">
+    <!-- Full-Screen Hero Section (Full-Bleed Edge-to-Edge) -->
+    <section class="relative w-full min-h-[calc(100vh-5rem)] flex items-center bg-gradient-to-b from-lphsNavyDark via-lphsNavy to-lphsNavyLight text-white overflow-hidden">
         <!-- Subtle Decorative Grid Pattern -->
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#99BADD 1px, transparent 1px); background-size: 28px 28px;"></div>
         
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="relative w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-12 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
                 
                 <!-- Official Hall of Fame Crest Showcase -->
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative group w-full max-w-md">
+                    <div class="relative group w-full max-w-lg xl:max-w-xl">
                         <!-- Subtle Carolina Blue Ambient Glow Behind Emblem -->
-                        <div class="absolute -inset-1 bg-gradient-to-tr from-lphsCarolina/50 via-white/30 to-lphsCarolina/50 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-500"></div>
+                        <div class="absolute -inset-1.5 bg-gradient-to-tr from-lphsCarolina/50 via-white/30 to-lphsCarolina/50 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-500"></div>
                         
-                        <!-- Framed Official Crest Card (To swap with a PNG file later, replace the SVG below with <img src="logo.png" ...>) -->
+                        <!-- Framed Official Crest Card -->
                         <div class="relative bg-white rounded-3xl p-5 sm:p-7 border-4 border-lphsCarolina shadow-2xl flex flex-col items-center justify-center overflow-hidden">
-                            <div class="w-full rounded-2xl border-2 border-lphsCarolinaLight bg-gradient-to-b from-white via-slate-50/70 to-lphsIce p-2 sm:p-3 flex items-center justify-center">
-                                <svg viewBox="0 0 460 360" class="w-full h-auto max-h-72 sm:max-h-80 drop-shadow-md transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="La Plata High School Athletic Hall of Fame Official Crest — Honoring a Legacy of Warrior Pride, Est. 2026">
+                            <div class="w-full rounded-2xl border-2 border-lphsCarolinaLight bg-white p-3 sm:p-4 flex items-center justify-center">
+                                <img 
+                                    src="La%20Plata%20HS%20Hall%20of%20Fame_2.png" 
+                                    alt="La Plata High School Athletic Hall of Fame Official Crest — Honoring a Legacy of Warrior Pride, Est. 2026" 
+                                    class="w-full h-auto max-h-80 sm:max-h-96 object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                                    onerror="handleCrestError(this, 'hero-crest-fallback')"
+                                >
+                                <svg id="hero-crest-fallback" viewBox="0 0 460 360" class="hidden w-full h-auto max-h-80 sm:max-h-96 drop-shadow-md transition-transform duration-500 group-hover:scale-[1.02]" role="img" aria-label="La Plata High School Athletic Hall of Fame Official Crest — Honoring a Legacy of Warrior Pride, Est. 2026">
                                     <defs>
                                         <path id="hero-top-text-arc" d="M 92,66 Q 230,18 368,66" />
                                         <path id="hero-mid-text-arc" d="M 102,244 Q 230,262 358,244" />
@@ -148,13 +145,11 @@
 
                                     <!-- Crossed Warrior Swords -->
                                     <g>
-                                        <!-- Left-to-Right Blade -->
                                         <polygon points="182,64 276,118 269,122 178,70" fill="#99BADD" stroke="#11234B" stroke-width="2"/>
                                         <line x1="176" y1="77" x2="192" y2="57" stroke="#11234B" stroke-width="4" stroke-linecap="round"/>
                                         <line x1="184" y1="67" x2="171" y2="58" stroke="#11234B" stroke-width="4.5" stroke-linecap="round"/>
                                         <circle cx="169" cy="57" r="4.5" fill="#99BADD" stroke="#11234B" stroke-width="2"/>
 
-                                        <!-- Right-to-Left Blade -->
                                         <polygon points="278,64 184,118 191,122 282,70" fill="#99BADD" stroke="#11234B" stroke-width="2"/>
                                         <line x1="284" y1="77" x2="268" y2="57" stroke="#11234B" stroke-width="4" stroke-linecap="round"/>
                                         <line x1="276" y1="67" x2="289" y2="58" stroke="#11234B" stroke-width="4.5" stroke-linecap="round"/>
@@ -163,7 +158,6 @@
 
                                     <!-- Carolina Blue Laurel Wreath Branches inside Shield -->
                                     <g fill="#99BADD">
-                                        <!-- Left Branch -->
                                         <path d="M 168,104 C 142,135 142,190 175,222" fill="none" stroke="#99BADD" stroke-width="2.5"/>
                                         <ellipse cx="162" cy="112" rx="5" ry="12" transform="rotate(-48 162 112)"/>
                                         <ellipse cx="152" cy="130" rx="5.5" ry="13" transform="rotate(-35 152 130)"/>
@@ -171,12 +165,7 @@
                                         <ellipse cx="146" cy="171" rx="5.5" ry="13" transform="rotate(0 146 171)"/>
                                         <ellipse cx="152" cy="191" rx="5.5" ry="13" transform="rotate(20 152 191)"/>
                                         <ellipse cx="163" cy="209" rx="5.5" ry="13" transform="rotate(38 163 209)"/>
-                                        <ellipse cx="167" cy="126" rx="4.5" ry="10" transform="rotate(15 167 126)"/>
-                                        <ellipse cx="160" cy="146" rx="4.5" ry="10" transform="rotate(25 160 146)"/>
-                                        <ellipse cx="159" cy="167" rx="4.5" ry="10" transform="rotate(40 159 167)"/>
-                                        <ellipse cx="164" cy="186" rx="4.5" ry="10" transform="rotate(55 164 186)"/>
 
-                                        <!-- Right Branch -->
                                         <path d="M 292,104 C 318,135 318,190 285,222" fill="none" stroke="#99BADD" stroke-width="2.5"/>
                                         <ellipse cx="298" cy="112" rx="5" ry="12" transform="rotate(48 298 112)"/>
                                         <ellipse cx="308" cy="130" rx="5.5" ry="13" transform="rotate(35 308 130)"/>
@@ -184,10 +173,6 @@
                                         <ellipse cx="314" cy="171" rx="5.5" ry="13" transform="rotate(0 314 171)"/>
                                         <ellipse cx="308" cy="191" rx="5.5" ry="13" transform="rotate(-20 308 191)"/>
                                         <ellipse cx="297" cy="209" rx="5.5" ry="13" transform="rotate(-38 297 209)"/>
-                                        <ellipse cx="293" cy="126" rx="4.5" ry="10" transform="rotate(-15 293 126)"/>
-                                        <ellipse cx="300" cy="146" rx="4.5" ry="10" transform="rotate(-25 300 146)"/>
-                                        <ellipse cx="301" cy="167" rx="4.5" ry="10" transform="rotate(-40 301 167)"/>
-                                        <ellipse cx="296" cy="186" rx="4.5" ry="10" transform="rotate(-55 296 186)"/>
                                     </g>
 
                                     <!-- Interlocking LP Varsity Monogram -->
@@ -196,7 +181,7 @@
                                         <text x="250" y="210" text-anchor="middle" font-size="88" fill="#11234B" stroke="#99BADD" stroke-width="4" paint-order="stroke">P</text>
                                     </g>
 
-                                    <!-- Top Curved Scroll Ribbon: LA PLATA HIGH SCHOOL -->
+                                    <!-- Top Curved Scroll Ribbon -->
                                     <g>
                                         <path d="M 82,56 Q 230,4 378,56 L 368,86 Q 230,36 92,86 Z" fill="#11234B" stroke="#99BADD" stroke-width="3.5" stroke-linejoin="round"/>
                                         <text fill="#FFFFFF" font-family="Georgia, serif" font-weight="700" font-size="19.5" letter-spacing="1.8">
@@ -204,7 +189,7 @@
                                         </text>
                                     </g>
 
-                                    <!-- Middle Curved Ribbon: ATHLETIC HALL OF FAME -->
+                                    <!-- Middle Curved Ribbon -->
                                     <g>
                                         <path d="M 88,216 Q 230,238 372,216 L 364,254 Q 230,275 96,254 Z" fill="#11234B" stroke="#99BADD" stroke-width="3.5" stroke-linejoin="round"/>
                                         <text fill="#FFFFFF" font-family="Georgia, serif" font-weight="700" font-size="18.5" letter-spacing="1.4">
@@ -214,13 +199,10 @@
 
                                     <!-- Bottom Ribbon Tails & EST. 2026 Tag -->
                                     <g>
-                                        <!-- Left Ribbon Tail -->
                                         <polygon points="32,272 78,266 74,296 36,302 48,286" fill="#11234B" stroke="#99BADD" stroke-width="2.5"/>
-                                        <!-- Right EST. 2026 Ribbon Tail -->
                                         <polygon points="376,262 428,278 416,304 370,290" fill="#11234B" stroke="#99BADD" stroke-width="2.5"/>
                                         <text x="399" y="286" text-anchor="middle" transform="rotate(16 399 286)" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="9.5" letter-spacing="0.6">EST. 2026</text>
 
-                                        <!-- Main Bottom Scroll Banner -->
                                         <path d="M 66,272 Q 230,312 394,272 L 386,304 Q 230,342 74,304 Z" fill="#11234B" stroke="#99BADD" stroke-width="3.5" stroke-linejoin="round"/>
                                         <text fill="#FFFFFF" font-family="Georgia, serif" font-weight="700" font-size="13.5" letter-spacing="1.1">
                                             <textPath href="#hero-bot-text-arc" startOffset="50%" text-anchor="middle">• HONORING A LEGACY OF WARRIOR PRIDE •</textPath>
@@ -229,11 +211,8 @@
 
                                     <!-- Bottom Decorative Stars & Crossed Laurel Sprigs -->
                                     <g>
-                                        <!-- Left Star -->
                                         <polygon points="148,325 151,333 159,333 153,338 155,346 148,341 141,346 143,338 137,333 145,333" fill="#11234B"/>
-                                        <!-- Right Star -->
                                         <polygon points="312,325 315,333 323,333 317,338 319,346 312,341 305,346 307,338 301,333 309,333" fill="#11234B"/>
-                                        <!-- Bottom Laurel Accent -->
                                         <path d="M 185,330 Q 212,344 242,350" fill="none" stroke="#99BADD" stroke-width="2.5" stroke-linecap="round"/>
                                         <path d="M 275,330 Q 248,344 218,350" fill="none" stroke="#99BADD" stroke-width="2.5" stroke-linecap="round"/>
                                         <ellipse cx="195" cy="332" rx="4" ry="8" fill="#99BADD" transform="rotate(-35 195 332)"/>
@@ -254,37 +233,37 @@
                         <span class="text-lphsCarolina text-xs font-bold uppercase tracking-widest">The Heart of the County</span>
                     </div>
 
-                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                    <h1 class="font-serif text-3xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight text-white">
                         Honoring a Legacy of <span class="text-lphsCarolina">Warrior Pride</span>
                     </h1>
 
-                    <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    <p class="text-slate-200 text-base sm:text-lg xl:text-xl leading-relaxed max-w-3xl mx-auto lg:mx-0">
                         La Plata High School has always been the <strong class="text-white font-semibold">"Heart of the County,"</strong> with an athletic legacy decades in the making. From the trailblazers of our Historic Era (Pre-1979) to the record-breakers of the Modern Era, we celebrate the student-athletes, coaches, and championship teams who defined Warrior excellence.
                     </p>
 
                     <!-- Action Buttons -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#trophy-case" class="w-full sm:w-auto text-center bg-lphsCarolina hover:bg-white text-lphsNavy font-bold px-7 py-3.5 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5">
+                        <a href="#trophy-case" class="w-full sm:w-auto text-center bg-lphsCarolina hover:bg-white text-lphsNavy font-bold px-8 py-4 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5">
                             Explore Class of 2026
                         </a>
-                        <button onclick="openNominationModal()" class="w-full sm:w-auto text-center bg-white/10 hover:bg-white/20 text-white border border-lphsCarolina/40 font-semibold px-7 py-3.5 rounded-xl transition-all">
+                        <button onclick="openNominationModal()" class="w-full sm:w-auto text-center bg-white/10 hover:bg-white/20 text-white border border-lphsCarolina/40 font-semibold px-8 py-4 rounded-xl transition-all">
                             Submit a Nomination
                         </button>
                     </div>
 
                     <!-- Quick Stats Banner -->
                     <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-lphsCarolina/20">
-                        <div class="bg-lphsNavyDark/60 rounded-xl p-3 sm:p-4 border border-lphsCarolina/20">
-                            <span class="block font-serif text-2xl sm:text-3xl font-extrabold text-lphsCarolina">10</span>
-                            <span class="block text-xs sm:text-sm text-slate-300 font-medium mt-0.5">Inaugural Inductees</span>
+                        <div class="bg-lphsNavyDark/60 rounded-xl p-4 sm:p-5 border border-lphsCarolina/20">
+                            <span class="block font-serif text-2xl sm:text-4xl font-extrabold text-lphsCarolina">10</span>
+                            <span class="block text-xs sm:text-sm text-slate-300 font-medium mt-1">Inaugural Inductees</span>
                         </div>
-                        <div class="bg-lphsNavyDark/60 rounded-xl p-3 sm:p-4 border border-lphsCarolina/20">
-                            <span class="block font-serif text-2xl sm:text-3xl font-extrabold text-white">27+</span>
-                            <span class="block text-xs sm:text-sm text-slate-300 font-medium mt-0.5">State Titles Represented</span>
+                        <div class="bg-lphsNavyDark/60 rounded-xl p-4 sm:p-5 border border-lphsCarolina/20">
+                            <span class="block font-serif text-2xl sm:text-4xl font-extrabold text-white">27+</span>
+                            <span class="block text-xs sm:text-sm text-slate-300 font-medium mt-1">State Titles Represented</span>
                         </div>
-                        <div class="bg-lphsNavyDark/60 rounded-xl p-3 sm:p-4 border border-lphsCarolina/20">
-                            <span class="block font-serif text-2xl sm:text-3xl font-extrabold text-lphsCarolina">~100</span>
-                            <span class="block text-xs sm:text-sm text-slate-300 font-medium mt-0.5">Years of Tradition</span>
+                        <div class="bg-lphsNavyDark/60 rounded-xl p-4 sm:p-5 border border-lphsCarolina/20">
+                            <span class="block font-serif text-2xl sm:text-4xl font-extrabold text-lphsCarolina">~100</span>
+                            <span class="block text-xs sm:text-sm text-slate-300 font-medium mt-1">Years of Tradition</span>
                         </div>
                     </div>
                 </div>
@@ -292,13 +271,13 @@
         </div>
     </section>
 
-    <!-- Interactive Digital Trophy Case Section -->
-    <main id="trophy-case" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <!-- Interactive Digital Trophy Case Section (Full-Bleed Edge-to-Edge) -->
+    <main id="trophy-case" class="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-24">
         
         <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="text-center max-w-4xl mx-auto mb-12">
             <span class="text-lphsNavy font-bold text-xs uppercase tracking-widest bg-lphsCarolina/30 px-3.5 py-1.5 rounded-full">Official Digital Archive</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-lphsNavy mt-4">Warrior Trophy Case</h2>
+            <h2 class="font-serif text-3xl sm:text-4xl xl:text-5xl font-extrabold text-lphsNavy mt-4">Warrior Trophy Case</h2>
             <p class="text-slate-600 mt-3 text-base sm:text-lg">
                 Browse the inaugural Class of 2026 inductees. Search by name, sport, or graduation year, and select any plaque to view full career statistics and induction highlights.
             </p>
@@ -382,8 +361,8 @@
             </button>
         </div>
 
-        <!-- Inductee Grid Container -->
-        <div id="inductees-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Inductee Grid Container (Scales cleanly up to 4 columns on wide screens) -->
+        <div id="inductees-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 sm:gap-8">
             <!-- Populated dynamically via JavaScript -->
         </div>
 
@@ -400,11 +379,11 @@
         </div>
     </main>
 
-    <!-- Nomination & Eligibility Hub -->
-    <section id="nominations" class="bg-lphsNavy text-white py-16 sm:py-24 border-t-4 border-lphsCarolina">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Nomination & Eligibility Hub (Full-Bleed Edge-to-Edge) -->
+    <section id="nominations" class="w-full bg-lphsNavy text-white py-16 sm:py-24 border-t-4 border-lphsCarolina">
+        <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
             
-            <div class="text-center max-w-3xl mx-auto mb-14">
+            <div class="text-center max-w-4xl mx-auto mb-14">
                 <span class="text-lphsNavy font-bold text-xs uppercase tracking-widest bg-lphsCarolina px-3.5 py-1.5 rounded-full">Perpetuating the Legacy</span>
                 <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-white mt-4">Nominations & Eligibility</h2>
                 <p class="text-slate-300 mt-3 text-base sm:text-lg">
@@ -527,9 +506,9 @@
         </div>
     </section>
 
-    <!-- Hall of Fame Committee & Contact Footer -->
-    <footer id="committee" class="bg-lphsNavyDark text-slate-300 pt-16 pb-12 border-t border-lphsCarolina/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Hall of Fame Committee & Contact Footer (Full-Bleed Edge-to-Edge) -->
+    <footer id="committee" class="w-full bg-lphsNavyDark text-slate-300 pt-16 pb-12 border-t border-lphsCarolina/20">
+        <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
             
             <div class="mb-12">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-lphsCarolina/20 pb-6 mb-8">
@@ -979,285 +958,20 @@
         let currentEra = "All";
         let activeInducteeId = null;
 
+        // Progressive fallback for Crest PNG on GitHub Pages (supports both URL-encoded and raw filenames, then inline SVG)
+        function handleCrestError(imgEl, fallbackSvgId) {
+            if (!imgEl.dataset.triedFallback) {
+                imgEl.dataset.triedFallback = "1";
+                imgEl.src = "La Plata HS Hall of Fame_2.png";
+            } else {
+                imgEl.classList.add("hidden");
+                const svgEl = document.getElementById(fallbackSvgId);
+                if (svgEl) {
+                    svgEl.classList.remove("hidden");
+                }
+            }
+        }
+
         // Initialize Page
         document.addEventListener("DOMContentLoaded", () => {
-            filterInductees();
-            
-            // Check URL hash to auto-open a shared plaque if present
-            if (window.location.hash && window.location.hash.startsWith("#plaque-")) {
-                const targetId = window.location.hash.replace("#plaque-", "");
-                const exists = INDUCTEES.find(i => i.id === targetId);
-                if (exists) {
-                    openPlaqueModal(targetId);
-                }
-            }
-        });
-
-        // Toggle Mobile Navigation
-        function toggleMobileMenu() {
-            const menu = document.getElementById("mobile-menu");
-            menu.classList.toggle("hidden");
-        }
-
-        // Category Filter Handler
-        function setCategoryFilter(category) {
-            currentCategory = category;
-            document.querySelectorAll(".cat-pill").forEach(btn => {
-                if (btn.dataset.cat === category) {
-                    btn.className = "cat-pill px-3.5 py-2 rounded-lg text-xs font-bold transition-all bg-lphsNavy text-white shadow-sm";
-                } else {
-                    btn.className = "cat-pill px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-lphsCarolina/30 hover:text-lphsNavy";
-                }
-            });
-            filterInductees();
-        }
-
-        // Era Filter Handler
-        function setEraFilter(era) {
-            currentEra = era;
-            document.querySelectorAll(".era-pill").forEach(btn => {
-                if (btn.dataset.era === era) {
-                    btn.className = "era-pill px-3.5 py-2 rounded-lg text-xs font-bold transition-all bg-lphsCarolina text-lphsNavy shadow-sm";
-                } else {
-                    btn.className = "era-pill px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-slate-100 text-slate-700 hover:bg-lphsCarolina/30 hover:text-lphsNavy";
-                }
-            });
-            filterInductees();
-        }
-
-        // Reset All Filters
-        function resetFilters() {
-            document.getElementById("search-input").value = "";
-            document.getElementById("class-filter").value = "All";
-            setCategoryFilter("All");
-            setEraFilter("All");
-        }
-
-        // Main Filter & Render Function
-        function filterInductees() {
-            const query = document.getElementById("search-input").value.toLowerCase().trim();
-            const selectedClass = document.getElementById("class-filter").value;
-
-            const filtered = INDUCTEES.filter(person => {
-                const matchesCategory = currentCategory === "All" || person.category === currentCategory;
-                const matchesEra = currentEra === "All" || person.era === currentEra;
-                const matchesClass = selectedClass === "All" || person.classYear === selectedClass;
-
-                const searchableText = [
-                    person.name,
-                    person.subtitle,
-                    person.category,
-                    person.era,
-                    person.headline,
-                    ...person.sports,
-                    ...person.bullets
-                ].join(" ").toLowerCase();
-
-                const matchesQuery = query === "" || searchableText.includes(query);
-
-                return matchesCategory && matchesEra && matchesClass && matchesQuery;
-            });
-
-            renderGrid(filtered);
-            updateFilterStatus(filtered.length, query, selectedClass);
-        }
-
-        // Update Results Count & Reset Button Visibility
-        function updateFilterStatus(count, query, selectedClass) {
-            const countEl = document.getElementById("results-count");
-            const resetBtn = document.getElementById("reset-filters-btn");
-            
-            countEl.textContent = `Showing ${count} ${count === 1 ? "Inductee" : "Inductees"}`;
-            
-            const isFiltered = query !== "" || currentCategory !== "All" || currentEra !== "All" || selectedClass !== "Class of 2026";
-            if (isFiltered) {
-                resetBtn.classList.remove("hidden");
-            } else {
-                resetBtn.classList.add("hidden");
-            }
-        }
-
-        // Render Inductee Plaque Cards
-        function renderGrid(list) {
-            const grid = document.getElementById("inductees-grid");
-            const emptyState = document.getElementById("empty-state");
-
-            if (list.length === 0) {
-                grid.innerHTML = "";
-                emptyState.classList.remove("hidden");
-                return;
-            }
-
-            emptyState.classList.add("hidden");
-            grid.innerHTML = list.map(person => {
-                const sportTags = person.sports.map(s => 
-                    `<span class="text-[11px] font-semibold bg-slate-100 text-lphsNavy px-2.5 py-1 rounded-md">${s}</span>`
-                ).join("");
-
-                return `
-                    <article onclick="openPlaqueModal('${person.id}')" class="group cursor-pointer bg-white rounded-2xl border-2 border-slate-200 hover:border-lphsCarolina shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden transform hover:-translate-y-1">
-                        <div>
-                            <!-- Plaque Header Band -->
-                            <div class="bg-gradient-to-r from-lphsNavyDark to-lphsNavy px-5 py-4 border-b-2 border-lphsCarolina flex justify-between items-center">
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-lphsCarolina">${person.category}</span>
-                                <span class="text-[11px] font-bold bg-white/15 text-white border border-lphsCarolina/40 px-2.5 py-0.5 rounded-full">${person.classYear}</span>
-                            </div>
-
-                            <!-- Card Content -->
-                            <div class="p-6">
-                                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">${person.era}</div>
-                                <h3 class="font-serif text-xl font-extrabold text-lphsNavy group-hover:text-blue-900 transition-colors">${person.name}</h3>
-                                <p class="text-xs font-semibold text-slate-500 mt-0.5">${person.subtitle}</p>
-
-                                <p class="mt-4 text-sm font-medium text-slate-700 leading-relaxed border-l-2 border-lphsCarolina pl-3">
-                                    ${person.headline}
-                                </p>
-
-                                <div class="flex flex-wrap gap-1.5 mt-4">
-                                    ${sportTags}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card Footer Action -->
-                        <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between group-hover:bg-lphsCarolina/15 transition-colors">
-                            <span class="text-xs font-bold uppercase tracking-wider text-lphsNavy">View Official Plaque</span>
-                            <svg class="w-4 h-4 text-lphsNavy transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
-                            </svg>
-                        </div>
-                    </article>
-                `;
-            }).join("");
-        }
-
-        // Open Full-Screen Inductee Plaque Modal
-        function openPlaqueModal(id) {
-            const person = INDUCTEES.find(item => item.id === id);
-            if (!person) return;
-
-            activeInducteeId = id;
-            document.getElementById("modal-class-badge").textContent = person.classYear;
-            document.getElementById("modal-category-badge").textContent = person.category;
-            document.getElementById("modal-era-badge").textContent = person.era;
-            document.getElementById("modal-title").textContent = person.name;
-            document.getElementById("modal-subtitle").textContent = person.subtitle;
-            document.getElementById("modal-headline").textContent = person.headline;
-            document.getElementById("modal-bio").textContent = person.bio;
-            document.getElementById("modal-presenter").textContent = `${person.presenter} • September 25, 2026`;
-
-            const bulletsContainer = document.getElementById("modal-bullets");
-            bulletsContainer.innerHTML = person.bullets.map(b => `
-                <li class="flex items-start space-x-3">
-                    <span class="w-5 h-5 rounded-full bg-lphsNavy text-lphsCarolina text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">★</span>
-                    <span>${b}</span>
-                </li>
-            `).join("");
-
-            const modal = document.getElementById("plaque-modal");
-            modal.classList.remove("hidden");
-            document.body.style.overflow = "hidden";
-            history.replaceState(null, null, `#plaque-${id}`);
-        }
-
-        // Close Plaque Modal
-        function closePlaqueModal() {
-            document.getElementById("plaque-modal").classList.add("hidden");
-            document.body.style.overflow = "";
-            activeInducteeId = null;
-            history.replaceState(null, null, window.location.pathname);
-        }
-
-        // Copy Direct Share Link to Clipboard (iFrame & GitHub Pages safe)
-        function copyPlaqueLink() {
-            if (!activeInducteeId) return;
-            const shareUrl = `${window.location.origin}${window.location.pathname}#plaque-${activeInducteeId}`;
-            const tempInput = document.createElement("input");
-            tempInput.value = shareUrl;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand("copy");
-            document.body.removeChild(tempInput);
-
-            const btn = document.getElementById("copy-link-btn");
-            const originalText = btn.textContent;
-            btn.textContent = "Link Copied!";
-            btn.classList.add("bg-emerald-700");
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.classList.remove("bg-emerald-700");
-            }, 2000);
-        }
-
-        // Nomination Modal Controls
-        function openNominationModal() {
-            document.getElementById("nomination-modal").classList.remove("hidden");
-            document.body.style.overflow = "hidden";
-        }
-
-        function closeNominationModal() {
-            document.getElementById("nomination-modal").classList.add("hidden");
-            document.body.style.overflow = "";
-            document.getElementById("nom-feedback").classList.add("hidden");
-        }
-
-        function handleNominationSubmit(event) {
-            event.preventDefault();
-            const name = document.getElementById("nom-name").value.trim();
-            const year = document.getElementById("nom-year").value.trim();
-            const cat = document.getElementById("nom-cat").value;
-            const sport = document.getElementById("nom-sport").value.trim();
-            const achievements = document.getElementById("nom-achievements").value.trim();
-            const submitter = document.getElementById("nom-submitter").value.trim();
-
-            const subject = encodeURIComponent(`LPHS Hall of Fame Nomination: ${name} (${year})`);
-            const body = encodeURIComponent(
-                `LA PLATA HIGH SCHOOL ATHLETIC HALL OF FAME NOMINATION\n` +
-                `----------------------------------------------------\n` +
-                `Nominee Name: ${name}\n` +
-                `Graduation Year / Tenure: ${year}\n` +
-                `Category: ${cat}\n` +
-                `Sport(s): ${sport}\n` +
-                `Submitted By: ${submitter}\n\n` +
-                `Key Achievements & Honors:\n${achievements}\n`
-            );
-
-            const feedback = document.getElementById("nom-feedback");
-            feedback.innerHTML = `Opening your email client to send this nomination directly to Committee Chair Kevin Barry (<strong>kdbarry@ccboe.com</strong>).`;
-            feedback.classList.remove("hidden");
-
-            window.location.href = `mailto:kdbarry@ccboe.com?subject=${subject}&body=${body}`;
-        }
-
-        // By-Laws Modal Controls
-        function openBylawsModal() {
-            document.getElementById("bylaws-modal").classList.remove("hidden");
-            document.body.style.overflow = "hidden";
-        }
-
-        function closeBylawsModal() {
-            document.getElementById("bylaws-modal").classList.add("hidden");
-            document.body.style.overflow = "";
-        }
-
-        // Close any active modal on Escape key or backdrop click
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") {
-                closePlaqueModal();
-                closeNominationModal();
-                closeBylawsModal();
-            }
-        });
-
-        ["plaque-modal", "nomination-modal", "bylaws-modal"].forEach(modalId => {
-            document.getElementById(modalId).addEventListener("click", (e) => {
-                if (e.target.id === modalId) {
-                    closePlaqueModal();
-                    closeNominationModal();
-                    closeBylawsModal();
-                }
-            });
-        });
-    </script>
-</body>
-</html>
+// ... existing code ... -->
