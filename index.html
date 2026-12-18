@@ -183,9 +183,9 @@
           <a href="#trophy-case" class="bg-lphsCarolina hover:bg-white text-lphsNavy font-extrabold text-xs sm:text-sm tracking-wider uppercase px-7 py-3.5 rounded-full transition shadow-lg">
             Explore Class of 2026
           </a>
-          <a href="#nominations" class="bg-transparent hover:bg-lphsCarolina/15 text-white border-2 border-lphsCarolina font-bold text-xs sm:text-sm tracking-wider uppercase px-7 py-3.5 rounded-full transition">
-            Nomination Process
-          </a>
+          <button onclick="openNominationModal()" class="bg-transparent hover:bg-lphsCarolina/15 text-white border-2 border-lphsCarolina font-bold text-xs sm:text-sm tracking-wider uppercase px-7 py-3.5 rounded-full transition cursor-pointer">
+            Nomination Form
+          </button>
         </div>
       </div>
 
@@ -277,6 +277,15 @@
           <button onclick="openNominationModal()" class="bg-lphsCarolina hover:bg-white text-lphsNavy font-extrabold text-xs tracking-wider uppercase px-6 py-3.5 rounded-full transition shadow-md cursor-pointer">
             Submit a Nomination
           </button>
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSej6owBRoxuiXYjfmbWnX64Bm-1DBXZYuwxDMXsPggDC51GVg/viewform?usp=header"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-lphsNavyDark hover:bg-lphsCarolina/20 text-white border border-lphsCarolina font-bold text-xs tracking-wider uppercase px-6 py-3.5 rounded-full transition inline-flex items-center gap-2"
+          >
+            <span>Open Form in New Tab</span>
+            <span>↗</span>
+          </a>
           <button onclick="openBylawsModal()" class="bg-lphsNavyDark hover:bg-lphsCarolina/20 text-white border border-lphsCarolina font-bold text-xs tracking-wider uppercase px-6 py-3.5 rounded-full transition cursor-pointer">
             View Official By-Laws
           </button>
@@ -451,48 +460,39 @@
     </div>
   </div>
 
-  <!-- NOMINATION MODAL -->
+  <!-- NOMINATION MODAL (EMBEDDED GOOGLE FORM) -->
   <div id="nominationModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-lphsNavy border-2 border-lphsCarolina rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl my-8">
-      <div class="bg-lphsNavyDark px-6 py-4 border-b border-lphsCarolina/40 flex items-center justify-between">
-        <span class="font-display font-bold text-base text-white uppercase tracking-wider">Submit a Hall of Fame Nomination</span>
-        <button onclick="closeNominationModal()" class="text-white/70 hover:text-white cursor-pointer">✕</button>
-      </div>
-      <form onsubmit="submitNominationEmail(event)" class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-lphsCarolina mb-1">Nominee Full Name / Team</label>
-          <input id="nomName" required type="text" placeholder="e.g., Jane Doe (Class of 2012)" class="w-full bg-lphsNavyDark border border-lphsCarolina/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-lphsCarolina" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-lphsCarolina mb-1">Category</label>
-            <select id="nomCategory" class="w-full bg-lphsNavyDark border border-lphsCarolina/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-lphsCarolina">
-              <option>Student-Athlete (5+ yrs post-grad)</option>
-              <option>Championship Team (5+ yrs post-grad)</option>
-              <option>Coach (2+ yrs retired from sport)</option>
-              <option>Alumni / Contributor</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-lphsCarolina mb-1">Graduation Year / Tenure</label>
-            <input id="nomYear" required type="text" placeholder="e.g., Class of 2012" class="w-full bg-lphsNavyDark border border-lphsCarolina/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-lphsCarolina" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-lphsCarolina mb-1">Key Achievements, Stats &amp; Honors</label>
-          <textarea id="nomSummary" required rows="4" placeholder="Include State/Regional/SMAC championships, school records, All-State honors, and collegiate/professional accolades..." class="w-full bg-lphsNavyDark border border-lphsCarolina/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-lphsCarolina"></textarea>
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-lphsCarolina mb-1">Your Name &amp; Contact Info</label>
-          <input id="nomSubmitter" required type="text" placeholder="Your Name • Phone or Email" class="w-full bg-lphsNavyDark border border-lphsCarolina/40 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-lphsCarolina" />
-        </div>
-        <div class="flex items-center justify-end gap-3 pt-2">
-          <button type="button" onclick="closeNominationModal()" class="text-xs font-bold uppercase tracking-wider text-lphsCarolina px-4 py-2 cursor-pointer">Cancel</button>
-          <button type="submit" class="bg-lphsCarolina hover:bg-white text-lphsNavy font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-full transition cursor-pointer">
-            Prepare Email to Committee
+    <div class="bg-lphsNavy border-2 border-lphsCarolina rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-8">
+      <div class="bg-lphsNavyDark px-6 py-4 border-b border-lphsCarolina/40 flex items-center justify-between gap-4">
+        <span class="font-display font-bold text-base text-white uppercase tracking-wider">
+          Submit a Hall of Fame Nomination
+        </span>
+        <div class="flex items-center gap-4">
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSej6owBRoxuiXYjfmbWnX64Bm-1DBXZYuwxDMXsPggDC51GVg/viewform?usp=header"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-bold text-lphsCarolina hover:text-white underline"
+          >
+            Open in New Tab ↗
+          </a>
+          <button onclick="closeNominationModal()" class="text-white/70 hover:text-white text-lg leading-none cursor-pointer" aria-label="Close modal">
+            ✕
           </button>
         </div>
-      </form>
+      </div>
+
+      <!-- Responsive Google Form Container -->
+      <div class="bg-white w-full h-[75vh]">
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLSej6owBRoxuiXYjfmbWnX64Bm-1DBXZYuwxDMXsPggDC51GVg/viewform?embedded=true"
+          class="w-full h-full border-0"
+          title="La Plata High School Athletic Hall of Fame Nomination Form"
+          loading="lazy"
+        >
+          Loading nomination form…
+        </iframe>
+      </div>
     </div>
   </div>
 
@@ -535,8 +535,7 @@
       if (!imgEl.dataset.triedCrest) {
         imgEl.dataset.triedCrest = "true";
         imgEl.src = CREST_PRIMARY;
-        imgEl.classList.remove("object-cover", "object-top");
-        imgEl.classList.add("object-contain", "p-4", "bg-white");
+        imgEl.className = "w-full h-full object-contain p-4 bg-white";
       }
     }
 
@@ -901,21 +900,6 @@
     }
     function closeNominationModal() {
       document.getElementById("nominationModal").classList.add("hidden");
-    }
-    function submitNominationEmail(e) {
-      e.preventDefault();
-      const name = document.getElementById("nomName").value;
-      const cat = document.getElementById("nomCategory").value;
-      const yr = document.getElementById("nomYear").value;
-      const sum = document.getElementById("nomSummary").value;
-      const sub = document.getElementById("nomSubmitter").value;
-
-      const subject = encodeURIComponent(`LPHS Hall of Fame Nomination: ${name}`);
-      const body = encodeURIComponent(
-        `NOMINEE: ${name}\nCATEGORY: ${cat}\nGRADUATION YEAR / TENURE: ${yr}\n\nACHIEVEMENTS & HONORS:\n${sum}\n\nSUBMITTED BY:\n${sub}`
-      );
-      window.location.href = `mailto:kdbarry@ccboe.com?subject=${subject}&body=${body}`;
-      closeNominationModal();
     }
 
     function openBylawsModal() {
