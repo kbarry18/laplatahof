@@ -415,7 +415,7 @@
           </ul>
         </div>
 
-        <!-- Highlights Video Section (Adapts automatically to horizontal 16:9 or vertical 9:16 video) -->
+        <!-- Highlights Video Section (Case-by-case horizontal 16:9 vs. vertical 9:16 video) -->
         <div id="modalVideoSection" class="hidden bg-lphsNavyDark/80 border border-lphsCarolina/30 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-extrabold tracking-widest uppercase text-lphsCarolina flex items-center gap-2">
@@ -686,7 +686,7 @@
     }
 
     // Scalable Inductee Database
-    // Set videoOrientation to "vertical" (9:16 portrait) or "horizontal" (16:9 widescreen; default)
+    // Set videoOrientation per inductee: "horizontal" (16:9 widescreen) or "vertical" (9:16 portrait)
     const INDUCTEES = [
       {
         id: "1977-girls-basketball",
@@ -778,7 +778,7 @@
         sports: ["Football", "Track & Field"],
         photo: "images/green.png",
         driveVideoId: "1a7jOib5B8kHRkJ6y9RN4KeW18T7GTuiT",
-        videoOrientation: "vertical",
+        videoOrientation: "horizontal",
         summary: "2x MPSSAA Track State Champion (200m & Long Jump school record 23' 0.75\") and All-SMAC Running Back.",
         bio: "A 2001 graduate, Titus Green delivered explosive two-sport dominance—earning All-SMAC and All-County honors on the football field while capturing MPSSAA State Championships in both the 200-meter dash and the Long Jump, where his winning leap of 23 ft 0 3/4 in set a school record that stood for over two decades.",
         bullets: [
@@ -1050,7 +1050,7 @@
         .map(b => `<li class="flex items-start gap-2.5"><span class="text-lphsCarolina font-bold">▪</span><span>${b}</span></li>`)
         .join("");
 
-      // Toggle & Populate Google Drive Video Player (Adapts container to vertical vs. horizontal)
+      // Toggle & Populate Google Drive Video Player (Case-by-case orientation)
       const videoSection = document.getElementById("modalVideoSection");
       const videoWrapper = document.getElementById("modalVideoWrapper");
       const videoFrame = document.getElementById("modalVideoFrame");
