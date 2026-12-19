@@ -382,7 +382,7 @@
       </div>
 
       <!-- Modal Body -->
-      <div class="p-6 sm:p-8 space-y-6">
+      <div class="p-6 sm:p-8 space-y-6 max-h-[82vh] overflow-y-auto">
         <div class="flex flex-col sm:flex-row gap-6 items-start">
           <!-- Inductee Photo / Crest Frame -->
           <div id="modalPhotoContainer" class="w-full sm:w-48 h-52 rounded-2xl bg-lphsNavyDark border-2 border-lphsCarolina flex items-center justify-center overflow-hidden shrink-0">
@@ -402,6 +402,37 @@
             <p id="modalBio" class="text-sm text-white/85 leading-relaxed pt-2">
               Full induction biography goes here.
             </p>
+          </div>
+        </div>
+
+        <!-- Induction & Highlight Video Section (Shown when driveVideoId is present) -->
+        <div id="modalVideoSection" class="hidden bg-lphsNavyDark/80 border border-lphsCarolina/30 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold tracking-widest uppercase text-lphsCarolina flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <span>Induction Video &amp; Highlights</span>
+            </h4>
+            <a
+              id="modalVideoExternalLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[11px] font-bold text-lphsCarolina hover:text-white underline"
+            >
+              Open Video ↗
+            </a>
+          </div>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-lphsCarolina/40">
+            <iframe
+              id="modalVideoFrame"
+              src=""
+              class="absolute inset-0 w-full h-full border-0"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+              title="Inductee Video"
+            ></iframe>
           </div>
         </div>
 
@@ -654,7 +685,7 @@
       }
     }
 
-    // Scalable Inductee Database (Add Class of 2027 entries directly here)
+    // Scalable Inductee Database (Add Class of 2027 entries or driveVideoId values directly here)
     const INDUCTEES = [
       {
         id: "1977-girls-basketball",
@@ -665,6 +696,7 @@
         era: "Historic",
         sports: ["Basketball"],
         photo: "images/bball.png",
+        driveVideoId: null,
         summary: "Captured the first MPSSAA State Championship in La Plata High School history with a dominant 21–1 season.",
         bio: "The 1977 Girls Basketball Team stands forever as the very first MPSSAA State Champions in La Plata High School history. Finishing their historic campaign with an extraordinary 21–1 record, this trailblazing squad swept SMAC and district competition and set the standard for team athletic excellence at LPHS.",
         bullets: [
@@ -683,6 +715,7 @@
         era: "Historic",
         sports: ["Baseball"],
         photo: "images/money.png",
+        driveVideoId: null,
         summary: "4-time MLB All-Star, 16-year Big League veteran, and LPHS .512 senior batting star.",
         bio: "A 1965 La Plata graduate, Don Money put Warrior baseball on the national map. After hitting .512 and striking out 62 batters his senior year at LPHS, he went on to a 16-year Major League Baseball career with the Philadelphia Phillies and Milwaukee Brewers, earning four All-Star selections and setting an MLB record with 86 consecutive errorless games at third base.",
         bullets: [
@@ -701,6 +734,7 @@
         era: "Modern",
         sports: ["Football", "Basketball", "Soccer", "Track & Field"],
         photo: "images/dyson.png",
+        driveVideoId: null,
         summary: "4-sport Warrior star, 1990 Discus State Champion, All-Big Ten Linebacker at Michigan, and NFL draft pick.",
         bio: "One of the most versatile athletes in Charles County history, Matt Dyson starred in four sports at La Plata High School and won the 1990 MPSSAA State Championship in the discus. He continued his career at the University of Michigan, earning First-Team All-Big Ten honors and 1994 Holiday Bowl Defensive MVP before being drafted by the Oakland Raiders in 1995.",
         bullets: [
@@ -719,6 +753,7 @@
         era: "Modern",
         sports: ["Cross Country", "Track & Field"],
         photo: "images/ross.png",
+        driveVideoId: null,
         summary: "3-time Class 4A State Champion distance runner, Penn State NCAA D1 athlete, and Brooks Running CFO.",
         bio: "Competing under Coach Richard Williams, Tom Ross dominated Maryland distance running—capturing three individual Class 4A State Championships across Cross Country, Indoor 1600m, and Outdoor 1600m. He ran Division I track and cross country at Penn State University and went on to serve as Chief Financial Officer for Brooks Running.",
         bullets: [
@@ -737,6 +772,7 @@
         era: "Modern",
         sports: ["Football", "Track & Field"],
         photo: "images/green.png",
+        driveVideoId: "1a7jOib5B8kHRkJ6y9RN4KeW18T7GTuiT",
         summary: "2x MPSSAA Track State Champion (200m & Long Jump school record 23' 0.75\") and All-SMAC Running Back.",
         bio: "A 2001 graduate, Titus Green delivered explosive two-sport dominance—earning All-SMAC and All-County honors on the football field while capturing MPSSAA State Championships in both the 200-meter dash and the Long Jump, where his winning leap of 23 ft 0 3/4 in set a school record that stood for over two decades.",
         bullets: [
@@ -755,6 +791,7 @@
         era: "Modern",
         sports: ["Wrestling", "Football"],
         photo: "images/jobe.png",
+        driveVideoId: null,
         summary: "MPSSAA State Champion wrestler, 2x State Medalist, and All-SMAC two-way football standout.",
         bio: "Eric Jobe set a benchmark for physical toughness and multi-sport leadership at La Plata. A dominant two-way All-SMAC and All-County football player, Eric also made history on the mat—winning Regional titles, earning two state medals, and capturing an MPSSAA State Championship in 2006 before playing offensive line at West Virginia University.",
         bullets: [
@@ -773,6 +810,7 @@
         era: "Modern",
         sports: ["Track & Field"],
         photo: "images/reese.png",
+        driveVideoId: "1yDVL6CJKlqtlNxiBppMrG8Q99al-DH1O",
         summary: "4-time MPSSAA Individual State Champion across Triple, High, and Long Jump; 18 career titles.",
         bio: "Lillian Reese redefined horizontal and vertical jumping excellence at La Plata High School. She captured four MPSSAA Individual State Championships across the Triple Jump, High Jump, and Long Jump, amassed 18 individual regional and conference titles, and placed 9th nationally in the Pentathlon at New Balance Indoor Nationals.",
         bullets: [
@@ -792,6 +830,7 @@
         sports: ["Baseball", "Administration"],
         photo: "images/cook.png",
         photoClass: "object-contain p-3 bg-lphsNavyDark",
+        driveVideoId: null,
         summary: "4x SMAC Baseball Coach of the Year, 26 years at LPHS, MPSSAA President, and MSADA Hall of Famer.",
         bio: "Don Cooke dedicated 26 years to La Plata High School as Head Baseball Coach (1974–1980), Athletic Director, and Principal. Named SMAC Coach of the Year four times, he later served as Charles County Supervisor of Athletics and MPSSAA President—championing the statewide 'Minds in Motion' scholar-athlete award.",
         bullets: [
@@ -810,6 +849,7 @@
         era: "Modern",
         sports: ["Wrestling"],
         photo: "images/sharp.png",
+        driveVideoId: null,
         summary: "185–20 dual record, 6 Maryland State Team Championships, 9 SMAC titles, and 7 individual State Champs.",
         bio: "From 2000 to 2011, Coach Todd Sharp built La Plata Wrestling into a statewide powerhouse. Posting an extraordinary 185–20 dual-meet record, his teams captured six Maryland State Team Championships (3 Dual Meet, 3 State Tournament), eight South Regional titles, and nine SMAC crowns while producing LPHS's first seven individual state champions.",
         bullets: [
@@ -828,6 +868,7 @@
         era: "Modern",
         sports: ["Cross Country", "Track & Field"],
         photo: "images/williams.png",
+        driveVideoId: null,
         summary: "4 State Team Titles, 16 Regional Titles, 31 SMAC Championships, and 20 Individual State Champions.",
         bio: "Across nearly four decades (1978–2016) leading La Plata Cross Country, Indoor Track, and Outdoor Track, Coach Richard E. Williams established an unmatched dynasty of mentorship and distance/field excellence—capturing 31 SMAC team titles, 16 Regional crowns, and 4 State Team Championships while developing 20 individual state champions.",
         bullets: [
@@ -895,6 +936,14 @@
                 <span class="absolute top-3 right-3 bg-lphsCarolina text-lphsNavy text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">
                   Class of ${person.classYear}
                 </span>
+                ${
+                  person.driveVideoId
+                    ? `<span class="absolute bottom-3 right-3 bg-lphsNavyDark/90 backdrop-blur-xs text-lphsCarolina text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border border-lphsCarolina/70 shadow inline-flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <span>Video</span>
+                      </span>`
+                    : ""
+                }
               </div>
 
               <!-- Card Content -->
@@ -986,6 +1035,20 @@
       photoEl.src = person.photo;
       photoEl.alt = person.name;
 
+      // Toggle & Populate Google Drive Video Player
+      const videoSection = document.getElementById("modalVideoSection");
+      const videoFrame = document.getElementById("modalVideoFrame");
+      const videoLink = document.getElementById("modalVideoExternalLink");
+
+      if (person.driveVideoId) {
+        videoFrame.src = `https://drive.google.com/file/d/${person.driveVideoId}/preview`;
+        videoLink.href = `https://drive.google.com/file/d/${person.driveVideoId}/view`;
+        videoSection.classList.remove("hidden");
+      } else {
+        videoFrame.src = "";
+        videoSection.classList.add("hidden");
+      }
+
       document.getElementById("modalBullets").innerHTML = person.bullets
         .map(b => `<li class="flex items-start gap-2.5"><span class="text-lphsCarolina font-bold">▪</span><span>${b}</span></li>`)
         .join("");
@@ -995,6 +1058,8 @@
     }
 
     function closePlaqueModal() {
+      // Clear iframe src so video/audio stops immediately when closing the modal
+      document.getElementById("modalVideoFrame").src = "";
       document.getElementById("plaqueModal").classList.add("hidden");
       history.replaceState(null, "", window.location.pathname);
     }
