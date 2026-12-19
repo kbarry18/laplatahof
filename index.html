@@ -365,10 +365,10 @@
   </footer>
 
   <!-- INDUCTEE DIGITAL PLAQUE MODAL -->
-  <div id="plaqueModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-lphsNavy border-2 border-lphsCarolina rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-8">
+  <div id="plaqueModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+    <div class="bg-lphsNavy border-2 border-lphsCarolina rounded-2xl sm:rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-4 sm:my-8">
       <!-- Modal Top Header -->
-      <div class="bg-lphsNavyDark px-6 py-4 border-b border-lphsCarolina/40 flex items-center justify-between">
+      <div class="bg-lphsNavyDark px-4 sm:px-6 py-3.5 sm:py-4 border-b border-lphsCarolina/40 flex items-center justify-between">
         <div class="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-lphsCarolina">
           <span id="modalClassBadge">Class of 2026</span>
           <span>•</span>
@@ -382,8 +382,8 @@
       </div>
 
       <!-- Modal Body -->
-      <div class="p-6 sm:p-8 space-y-6 max-h-[82vh] overflow-y-auto">
-        <div class="flex flex-col sm:flex-row gap-6 items-start">
+      <div class="p-4 sm:p-8 space-y-5 sm:space-y-6 max-h-[85vh] overflow-y-auto">
+        <div class="flex flex-col sm:flex-row gap-5 sm:gap-6 items-start">
           <!-- Inductee Photo / Crest Frame -->
           <div id="modalPhotoContainer" class="w-full sm:w-48 h-52 rounded-2xl bg-lphsNavyDark border-2 border-lphsCarolina flex items-center justify-center overflow-hidden shrink-0">
             <img id="modalPhoto" src="" alt="" class="w-full h-full object-cover object-top" onerror="handleInducteePhotoError(this)" />
@@ -406,7 +406,7 @@
         </div>
 
         <!-- Verified Career Highlights -->
-        <div class="bg-lphsNavyDark/80 border border-lphsCarolina/30 rounded-2xl p-5">
+        <div class="bg-lphsNavyDark/80 border border-lphsCarolina/30 rounded-2xl p-4 sm:p-5">
           <h4 class="text-xs font-extrabold tracking-widest uppercase text-lphsCarolina mb-3">
             Career Highlights &amp; Verified Honors
           </h4>
@@ -415,11 +415,11 @@
           </ul>
         </div>
 
-        <!-- Highlights Video Section (Case-by-case horizontal 16:9 vs. vertical 9:16 video) -->
-        <div id="modalVideoSection" class="hidden bg-lphsNavyDark/80 border border-lphsCarolina/30 rounded-2xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
+        <!-- Highlights Video Section (Responsive across phone, tablet, and desktop) -->
+        <div id="modalVideoSection" class="hidden bg-lphsNavyDark/80 border border-lphsCarolina/30 rounded-2xl p-3.5 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
             <h4 class="text-xs font-extrabold tracking-widest uppercase text-lphsCarolina flex items-center gap-2">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"/>
               </svg>
               <span>Highlights</span>
@@ -429,7 +429,7 @@
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-[11px] font-bold text-lphsCarolina hover:text-white underline"
+              class="text-[11px] font-bold text-lphsCarolina hover:text-white underline shrink-0"
             >
               Open Video ↗
             </a>
@@ -663,13 +663,19 @@
 
   <!-- DATA-DRIVEN INDUCTEE DATABASE & APP LOGIC -->
   <script>
-    const CREST_PRIMARY = "images/LPHOF.png";
-    const CREST_FALLBACK = "images/La%20Plata%20HS%20Hall%20of%20Fame.png";
+    // Try common crest filenames/casing on GitHub Pages (case-sensitive Linux servers) before SVG fallback
+    const CREST_CANDIDATES = [
+      "images/LPHOF.png",
+      "images/LPHOF.PNG",
+      "images/lphof.png",
+      "images/La%20Plata%20HS%20Hall%20of%20Fame.png"
+    ];
 
     function handleCrestError(imgEl) {
-      if (!imgEl.dataset.triedFallback) {
-        imgEl.dataset.triedFallback = "true";
-        imgEl.src = CREST_FALLBACK;
+      const nextIndex = parseInt(imgEl.dataset.crestIndex || "0", 10) + 1;
+      if (nextIndex < CREST_CANDIDATES.length) {
+        imgEl.dataset.crestIndex = String(nextIndex);
+        imgEl.src = CREST_CANDIDATES[nextIndex];
       } else {
         imgEl.classList.add("hidden");
         const svg = imgEl.nextElementSibling;
@@ -678,9 +684,10 @@
     }
 
     function handleInducteePhotoError(imgEl) {
-      if (!imgEl.dataset.triedCrest) {
-        imgEl.dataset.triedCrest = "true";
-        imgEl.src = CREST_PRIMARY;
+      const nextIndex = parseInt(imgEl.dataset.crestIndex ?? "-1", 10) + 1;
+      if (nextIndex < CREST_CANDIDATES.length) {
+        imgEl.dataset.crestIndex = String(nextIndex);
+        imgEl.src = CREST_CANDIDATES[nextIndex];
         imgEl.className = "w-full h-full object-contain scale-[1.75] bg-white";
       }
     }
@@ -1041,7 +1048,7 @@
       document.getElementById("modalBio").textContent = person.bio;
 
       const photoEl = document.getElementById("modalPhoto");
-      delete photoEl.dataset.triedCrest;
+      delete photoEl.dataset.crestIndex;
       photoEl.className = `w-full h-full ${person.photoClass || 'object-cover object-top'}`;
       photoEl.src = person.photo;
       photoEl.alt = person.name;
@@ -1050,7 +1057,7 @@
         .map(b => `<li class="flex items-start gap-2.5"><span class="text-lphsCarolina font-bold">▪</span><span>${b}</span></li>`)
         .join("");
 
-      // Toggle & Populate Google Drive Video Player (Case-by-case orientation)
+      // Toggle & Populate Google Drive Video Player (Responsive across mobile, tablet & desktop)
       const videoSection = document.getElementById("modalVideoSection");
       const videoWrapper = document.getElementById("modalVideoWrapper");
       const videoFrame = document.getElementById("modalVideoFrame");
@@ -1059,7 +1066,7 @@
       if (person.driveVideoId) {
         const isVertical = person.videoOrientation === "vertical";
         videoWrapper.className = isVertical
-          ? "relative w-full max-w-[300px] sm:max-w-[340px] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black border border-lphsCarolina/40 shadow-lg"
+          ? "relative w-full max-w-[270px] sm:max-w-[330px] max-h-[68vh] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black border border-lphsCarolina/40 shadow-lg"
           : "relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-lphsCarolina/40 shadow-lg";
 
         videoFrame.src = `https://drive.google.com/file/d/${person.driveVideoId}/preview`;
