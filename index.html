@@ -405,14 +405,24 @@
           </div>
         </div>
 
-        <!-- Induction & Highlight Video Section (Shown when driveVideoId is present) -->
+        <!-- Verified Career Highlights -->
+        <div class="bg-lphsNavyDark/80 border border-lphsCarolina/30 rounded-2xl p-5">
+          <h4 class="text-xs font-extrabold tracking-widest uppercase text-lphsCarolina mb-3">
+            Career Highlights &amp; Verified Honors
+          </h4>
+          <ul id="modalBullets" class="space-y-2 text-sm text-white/90">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+
+        <!-- Highlights Video Section (Below Accomplishments; shown when driveVideoId is present) -->
         <div id="modalVideoSection" class="hidden bg-lphsNavyDark/80 border border-lphsCarolina/30 rounded-2xl p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-extrabold tracking-widest uppercase text-lphsCarolina flex items-center gap-2">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"/>
               </svg>
-              <span>Induction Video &amp; Highlights</span>
+              <span>Highlights</span>
             </h4>
             <a
               id="modalVideoExternalLink"
@@ -431,19 +441,9 @@
               class="absolute inset-0 w-full h-full border-0"
               allow="autoplay; fullscreen"
               allowfullscreen
-              title="Inductee Video"
+              title="Highlights"
             ></iframe>
           </div>
-        </div>
-
-        <!-- Verified Career Highlights -->
-        <div class="bg-lphsNavyDark/80 border border-lphsCarolina/30 rounded-2xl p-5">
-          <h4 class="text-xs font-extrabold tracking-widest uppercase text-lphsCarolina mb-3">
-            Career Highlights &amp; Verified Honors
-          </h4>
-          <ul id="modalBullets" class="space-y-2 text-sm text-white/90">
-            <!-- Populated dynamically -->
-          </ul>
         </div>
 
         <!-- Modal Footer Actions -->
@@ -940,7 +940,7 @@
                   person.driveVideoId
                     ? `<span class="absolute bottom-3 right-3 bg-lphsNavyDark/90 backdrop-blur-xs text-lphsCarolina text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border border-lphsCarolina/70 shadow inline-flex items-center gap-1">
                         <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        <span>Video</span>
+                        <span>Highlights</span>
                       </span>`
                     : ""
                 }
@@ -1035,6 +1035,10 @@
       photoEl.src = person.photo;
       photoEl.alt = person.name;
 
+      document.getElementById("modalBullets").innerHTML = person.bullets
+        .map(b => `<li class="flex items-start gap-2.5"><span class="text-lphsCarolina font-bold">▪</span><span>${b}</span></li>`)
+        .join("");
+
       // Toggle & Populate Google Drive Video Player
       const videoSection = document.getElementById("modalVideoSection");
       const videoFrame = document.getElementById("modalVideoFrame");
@@ -1048,10 +1052,6 @@
         videoFrame.src = "";
         videoSection.classList.add("hidden");
       }
-
-      document.getElementById("modalBullets").innerHTML = person.bullets
-        .map(b => `<li class="flex items-start gap-2.5"><span class="text-lphsCarolina font-bold">▪</span><span>${b}</span></li>`)
-        .join("");
 
       document.getElementById("copyShareText").textContent = "Copy Direct Plaque Link";
       document.getElementById("plaqueModal").classList.remove("hidden");
